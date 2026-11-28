@@ -32,7 +32,7 @@ a.l{color:var(--acc);font-weight:600}
 .dw{padding:6px;font-size:11px;text-align:center;color:var(--mute);border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-transform:uppercase}
 .dc{min-height:104px;padding:4px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;cursor:default}
 .dc.fo{background:#fafafb}.dc.fo .dn{color:#aab0b8}.dc.sb{background:repeating-linear-gradient(45deg,#fff,#fff 5px,#faf0e0 5px,#faf0e0 10px)}
-.dn{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:12px;border-radius:12px;padding:0 4px;margin-bottom:2px}.dn.hj{background:var(--acc);color:#fff;font-weight:600}
+.dh{text-align:center}.wd{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.dn{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:12px;border-radius:12px;padding:0 4px;margin-bottom:2px}.dn.hj{background:var(--acc);color:#fff;font-weight:600}
 .cs{display:flex;flex-direction:column;gap:2px}
 .chip,.mais{display:block;width:100%;text-align:left;font:12px/18px 'Geist Mono',monospace;border:0;border-radius:4px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .chip{background:var(--c);color:#fff}.chip.t{background:none;color:var(--fg);padding-left:14px;position:relative}.chip.t:before{content:"";position:absolute;left:3px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--c)}
@@ -40,7 +40,7 @@ a.l{color:var(--acc);font-weight:600}
 .mais{background:none;color:var(--mute);font-weight:600}.mais:hover{background:#eceff1}
 .ag{border-top:1px solid var(--line)}.ad{padding:14px 4px 6px;font-weight:600;text-transform:capitalize}
 .ar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 12px;border:0;border-left:4px solid var(--c);background:#fff;margin:2px 0;cursor:pointer;font:14px 'Geist Mono',monospace;color:var(--fg)}.ar:hover{background:#f4f5f7}.ar.p{opacity:.65}.ar .ah{min-width:70px;color:var(--mute);font-size:12px}.ar b{flex:1}
-dialog{border:0;border-radius:12px;padding:24px;width:min(460px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.28);font:14px/1.7 'Geist Mono',monospace;color:var(--fg)}dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog{border:0;border-radius:12px;padding:24px;width:min(460px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.28);font:14px/1.7 'Geist Mono',monospace;color:var(--fg)}dialog:focus{outline:none}dialog::backdrop{background:rgba(0,0,0,.35)}
 dialog h3{margin:8px 28px 10px 0;font-size:20px;text-transform:none}dialog .cb{width:14px;height:14px;border-radius:3px}
 dialog .x{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:22px;cursor:pointer}dialog .x:hover{background:#eceff1}
 dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border:0;border-left:4px solid var(--c);background:#f4f5f7;cursor:pointer;font:14px 'Geist Mono',monospace;color:var(--fg)}
@@ -74,7 +74,7 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
   <p>A reforma curricular da EAU vai até <strong>julho de 2027</strong>. Este calendário reúne, num só lugar, as datas das instâncias oficiais, das assembleias, dos seminários e das plenárias, e também as provas e entregas da graduação, para que fique visível quando uma reunião decisiva cai em plena semana de entregas.</p>
   <div class="call">
     <p><strong>Todas as datas daqui são deliberadas em assembleia.</strong> Nenhuma data ou atividade entra no calendário por decisão de uma pessoa só, nem por formulário aberto. Só sobem para esta página (1) as datas oficiais das instâncias institucionais, (2) as datas deliberadas em assembleia e (3) as atividades com grupo organizador identificável e aprovadas coletivamente.</p>
-    <p><strong>Datas e atividades podem ser propostas por e-mail.</strong> O coletivo que administra este site leva cada proposta à próxima assembleia, e é ela que decide. Veja <a class="l" href="#propor">como propor</a>.</p>
+    <p><strong>Datas e atividades podem ser propostas por e-mail.</strong> O coletivo que administra este site leva cada proposta à próxima assembleia, e é ela que decide. Os feriados, em verde-água, entram só como referência. Veja <a class="l" href="#propor">como propor</a>.</p>
   </div>
 
   <div class="tl" id="tl" aria-hidden="true"></div>
@@ -98,6 +98,7 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
       <label style="--c:#6a1b9a"><input type="checkbox" value="plenaria" checked> Plenárias</label>
       <label style="--c:#b26a00"><input type="checkbox" value="prova" checked> Provas</label>
       <label style="--c:#2e7d32"><input type="checkbox" value="entrega" checked> Entregas</label>
+      <label style="--c:#3d9a8b"><input type="checkbox" value="feriado" checked> Feriados</label>
     </div>
     <div id="gv"></div>
   </div>
@@ -128,7 +129,7 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
 <script src="config.js"></script>
 <script>
 (() => {
-  const NOMES = { oficial: 'Instância oficial', assembleia: 'Assembleia', seminario: 'Seminário', plenaria: 'Plenária', prova: 'Prova', entrega: 'Entrega' };
+  const NOMES = { oficial: 'Instância oficial', assembleia: 'Assembleia', seminario: 'Seminário', plenaria: 'Plenária', prova: 'Prova', entrega: 'Entrega', feriado: 'Feriado' };
   const ACAD = ['prova', 'entrega'];
   const ACESSO = { aberto: 'Aberto a discentes', restrito: 'Restrito ao NDE', hibrido: 'Híbrido / online' };
   const STATUS = { confirmado: 'Confirmado', proposto: 'Proposto em assembleia', sem_resposta: 'Sem resposta da Coordenação/NDE', realizado: 'Realizado' };
@@ -183,23 +184,23 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
   };
 
   let EV = [], PRAZO, vista = 'mes', aberto = null;
-  const COR = { oficial: '#d6001c', assembleia: '#1565c0', seminario: '#00838f', plenaria: '#6a1b9a', prova: '#b26a00', entrega: '#2e7d32' };
+  const COR = { oficial: '#d6001c', assembleia: '#1565c0', seminario: '#00838f', plenaria: '#6a1b9a', prova: '#b26a00', entrega: '#2e7d32', feriado: '#3d9a8b' };
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const pad = n => String(n).padStart(2, '0'), key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const meia = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const hojeD = meia(new Date());
-  const MIN = new Date(2026, 10, 1), MAX = new Date(2027, 6, 1);   // navegação: nov/2026 a jul/2027
+  const MIN = new Date(2026, 10, 1), MAX = new Date(2027, 11, 1);   // navegação: nov/2026 a dez/2027
   let cur = new Date(Math.min(Math.max(new Date(hojeD.getFullYear(), hojeD.getMonth(), 1), MIN), MAX));
   const filtros = () => [...document.querySelectorAll('#fil input:checked')].map(i => i.value);
   const dias = e => { const a = meia(D(e.inicio)); let b = e.fim ? meia(D(e.fim)) : a; if (b < a) b = a; const r = []; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) r.push(key(d)); return r; };
   const porDia = lista => { const m = {}; lista.forEach(e => dias(e).forEach(k => (m[k] = m[k] || []).push(e))); return m; };
   const horaDe = e => e.inicio.length > 10 ? D(e.inicio).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
-  const badges = e => '<div class="bd"><span class="b" style="border-color:' + COR[e.tipo] + ';color:' + COR[e.tipo] + '">' + esc(NOMES[e.tipo]) + '</span><span class="b">' + esc(ACESSO[e.acesso] || '') + '</span><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span></div>';
+  const badges = e => '<div class="bd"><span class="b" style="border-color:' + COR[e.tipo] + ';color:' + COR[e.tipo] + '">' + esc(NOMES[e.tipo]) + '</span>' + (e.tipo === 'feriado' ? '<span class="b">' + esc(e.esfera) + '</span>' : '<span class="b">' + esc(ACESSO[e.acesso] || '') + '</span><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span>') + '</div>';
   const memoria = e => { const mem = e.links_memoria || [];
     return e.status !== 'realizado' ? '' : mem.length ? '<ul>' + mem.map(m => '<li><a class="l" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.rotulo) + '</a></li>').join('') + '</ul>' : '<div class="aviso">Ata oficial e relatoria estudantil serão anexadas aqui em até 72 horas.</div>'; };
   const detalhe = e => badges(e) + (e.disciplina || e.periodo ? '<div class="dt"><strong>' + (e.disciplina ? 'Disciplina: ' + esc(e.disciplina) : '') + '</strong>' + (e.disciplina && e.periodo ? ' · ' : '') + (e.periodo ? esc(e.periodo) : '') + '</div>' : '') + '<div class="dt">' + esc(fmt(e)) + (e.local ? ' · ' + esc(e.local) : '') + '</div>' +
-    ((e.pauta || []).length ? '<ul>' + e.pauta.slice(0, 3).map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + memoria(e) +
-    (ACAD.includes(e.tipo) || e.status === 'realizado' ? '' : termo(e));
+    ((e.pauta || []).length ? '<ul>' + e.pauta.slice(0, 3).map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + memoria(e) + (e.nota ? '<div class="aviso">' + esc(e.nota) + '</div>' : '') +
+    (ACAD.includes(e.tipo) || e.tipo === 'feriado' || e.status === 'realizado' ? '' : termo(e));
 
   // janela de detalhe (estilo Google Agenda)
   const dlg = $('dlg');
@@ -207,7 +208,7 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
     dlg.querySelector('.x').onclick = () => dlg.close();
     dlg.querySelectorAll('.term button').forEach(b => b.onclick = () => votar(b.closest('.term').dataset.id, b.dataset.o));
     dlg.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => abrirEv(b.dataset.ev));
-    if (!dlg.open) dlg.showModal(); };
+    if (!dlg.open) dlg.showModal(); dlg.tabIndex = -1; dlg.focus(); };
   const abrirEv = id => { const e = EV.find(x => x.id === id); if (e) abrir('<div class="cb" style="background:' + COR[e.tipo] + '"></div><h3>' + esc(e.titulo) + '</h3>' + detalhe(e), id); };
   const abrirDia = k => { const l = (porDia(EV.filter(e => filtros().includes(e.tipo)))[k] || []);
     const d = new Date(k + 'T00:00:00'); abrir('<h3>' + esc(d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })) + '</h3>' + l.map(e => '<button type="button" class="li" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.tipo] + '">' + esc(horaDe(e) + ' ' + e.titulo) + '</button>').join('')); };
@@ -218,10 +219,11 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
   const mes = () => {
     const y = cur.getFullYear(), m = cur.getMonth(), vis = EV.filter(e => filtros().includes(e.tipo)), pd = porDia(vis);
     const ini = new Date(y, m, 1 - new Date(y, m, 1).getDay()), semanas = Math.ceil((new Date(y, m, 1).getDay() + new Date(y, m + 1, 0).getDate()) / 7);
-    let h = '<div class="mg">' + ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'].map(d => '<div class="dw">' + d + '</div>').join('');
+    const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    let h = '<div class="mg">';
     for (let i = 0; i < semanas * 7; i++) {
-      const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), k = key(d), l = pd[k] || [], fora = d.getMonth() !== m, sob = false;
-      h += '<div class="dc' + (fora ? ' fo' : '') + (sob ? ' sb' : '') + '" data-d="' + k + '"><span class="dn' + (+d === +hojeD ? ' hj' : '') + '">' + (d.getDate() === 1 ? d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3) : d.getDate()) + '</span>' +
+      const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), k = key(d), l = (pd[k] || []).slice().sort((a, b) => (b.tipo === 'feriado') - (a.tipo === 'feriado')), fora = d.getMonth() !== m, sob = false;
+      h += '<div class="dc' + (fora ? ' fo' : '') + (sob ? ' sb' : '') + '" data-d="' + k + '"><div class="dh">' + (i < 7 ? '<span class="wd">' + SEM[i] + '</span>' : '') + '<span class="dn' + (+d === +hojeD ? ' hj' : '') + '">' + (d.getDate() === 1 ? d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3) : d.getDate()) + '</span></div>' +
         '<div class="cs">' + l.slice(0, 3).map(chip).join('') + (l.length > 3 ? '<button type="button" class="mais" data-d="' + k + '">+' + (l.length - 3) + ' mais</button>' : '') + '</div></div>';
     }
     h += '</div>';
@@ -234,7 +236,7 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
     let ult = '', h = '<div class="ag">';
     vis.forEach(e => { const d = D(e.inicio), t = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       if (t !== ult) { h += '<div class="ad">' + esc(t) + '</div>'; ult = t; }
-      h += '<button type="button" class="ar' + (e.status === 'realizado' ? ' p' : '') + '" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.tipo] + '"><span class="ah">' + esc(horaDe(e) || 'dia todo') + '</span><b>' + esc(e.titulo) + '</b><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span></button>'; });
+      h += '<button type="button" class="ar' + (e.status === 'realizado' ? ' p' : '') + '" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.tipo] + '"><span class="ah">' + esc(horaDe(e) || 'dia todo') + '</span><b>' + esc(e.titulo) + '</b>' + (e.tipo === 'feriado' ? '<span class="b">' + esc(e.esfera) + '</span>' : '<span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span>') + '</button>'; });
     return h + '</div>';
   };
   const grade = () => {
@@ -257,7 +259,7 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
     const i0 = new Date('2026-11-01T00:00:00'), f0 = new Date(PRAZO + 'T23:59:59'), T = f0 - i0, p = d => Math.max(0, Math.min(100, 100 * (d - i0) / T));
     let h = '';
     EV.filter(e => ACAD.includes(e.tipo)).forEach(e => { const a = p(D(e.inicio)), b = p(e.fim ? new Date(D(e.fim).getTime() + 864e5) : new Date(D(e.inicio).getTime() + 864e5)); h += '<i class="ov" style="left:' + a + '%;width:' + Math.max(.4, b - a) + '%" title="' + esc(e.titulo) + '"></i>'; });
-    EV.filter(e => !ACAD.includes(e.tipo)).forEach(e => { h += '<i class="ev' + (e.tipo === 'oficial' ? ' of' : '') + '" style="left:' + p(D(e.inicio)) + '%" title="' + esc(e.titulo) + '"></i>'; });
+    EV.filter(e => !ACAD.includes(e.tipo) && e.tipo !== 'feriado').forEach(e => { h += '<i class="ev' + (e.tipo === 'oficial' ? ' of' : '') + '" style="left:' + p(D(e.inicio)) + '%" title="' + esc(e.titulo) + '"></i>'; });
     const hoje = new Date(); if (hoje >= i0 && hoje <= f0) h += '<i class="hj" style="left:' + p(hoje) + '%" title="Hoje"></i>';
     const falta = Math.max(0, Math.ceil((f0 - hoje) / 864e5));
     $('tl').innerHTML = '<div class="bar">' + h + '</div><div class="ms"><span>nov/2026</span><span>mar/2027</span><span>jul/2027</span></div><div class="cap">Linha vermelha: hoje' + (falta ? ' · faltam ' + falta + ' dias para o prazo da reforma' : '') + ' · faixas listradas: provas e entregas · traços: demais eventos</div>';
@@ -269,7 +271,7 @@ dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 
   $('prox').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); grade(); };
   const sincVista = () => document.querySelectorAll('#vw button').forEach(b => b.classList.toggle('on', b.dataset.v === vista));
   document.querySelectorAll('#vw button').forEach(b => b.onclick = () => { vista = b.dataset.v; sincVista(); grade(); });
-  fetch('eventos.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { EV = j.eventos || []; PRAZO = j.prazo_reforma || '2027-07-31'; return carregar(); }).then(render)
+  Promise.all([fetch('eventos.json', { cache: 'no-cache' }).then(r => r.json()), fetch('feriados.json').then(r => r.json()).catch(() => ({}))]).then(([j, f]) => { EV = (j.eventos || []).concat(f.feriados || []); PRAZO = j.prazo_reforma || '2027-07-31'; return carregar(); }).then(render)
     .catch(() => { $('gv').innerHTML = '<div class="vazio">Não foi possível carregar o calendário agora.</div>'; });
 })();
 </script>

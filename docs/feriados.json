@@ -1,0 +1,142 @@
+{
+ "_leia_me": "Feriados exibidos só como referência no calendário (não entram no reforma.ics e não são deliberados em assembleia). Fontes: calendário nacional; Lei Estadual 5.198/2008 (São Jorge); Niterói: aniversário da cidade em 22/11. Conferir a lista a cada ano.",
+ "feriados": [
+  {
+   "id": "fer-2027-01-01",
+   "titulo": "Confraternização Universal",
+   "tipo": "feriado",
+   "inicio": "2027-01-01",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-02-08",
+   "titulo": "Carnaval",
+   "tipo": "feriado",
+   "inicio": "2027-02-08",
+   "fim": null,
+   "esfera": "Nacional · ponto facultativo"
+  },
+  {
+   "id": "fer-2027-02-09",
+   "titulo": "Carnaval",
+   "tipo": "feriado",
+   "inicio": "2027-02-09",
+   "fim": null,
+   "esfera": "Nacional · ponto facultativo"
+  },
+  {
+   "id": "fer-2027-02-10",
+   "titulo": "Quarta de Cinzas",
+   "tipo": "feriado",
+   "inicio": "2027-02-10",
+   "fim": null,
+   "esfera": "Nacional · ponto facultativo até as 14h"
+  },
+  {
+   "id": "fer-2027-03-26",
+   "titulo": "Sexta-feira Santa",
+   "tipo": "feriado",
+   "inicio": "2027-03-26",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-03-28",
+   "titulo": "Páscoa",
+   "tipo": "feriado",
+   "inicio": "2027-03-28",
+   "fim": null,
+   "esfera": "Nacional · data comemorativa"
+  },
+  {
+   "id": "fer-2027-04-21",
+   "titulo": "Tiradentes",
+   "tipo": "feriado",
+   "inicio": "2027-04-21",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-04-23",
+   "titulo": "Dia de São Jorge",
+   "tipo": "feriado",
+   "inicio": "2027-04-23",
+   "fim": null,
+   "esfera": "Estadual (RJ)"
+  },
+  {
+   "id": "fer-2027-05-01",
+   "titulo": "Dia do Trabalho",
+   "tipo": "feriado",
+   "inicio": "2027-05-01",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-05-27",
+   "titulo": "Corpus Christi",
+   "tipo": "feriado",
+   "inicio": "2027-05-27",
+   "fim": null,
+   "esfera": "Nacional · ponto facultativo",
+   "nota": "Em Niterói, o Corpus Christi passou a feriado municipal (Lei 4.125/2026). Confirmar no Diário Oficial do município."
+  },
+  {
+   "id": "fer-2027-09-07",
+   "titulo": "Independência do Brasil",
+   "tipo": "feriado",
+   "inicio": "2027-09-07",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-10-12",
+   "titulo": "Nossa Senhora Aparecida",
+   "tipo": "feriado",
+   "inicio": "2027-10-12",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-11-02",
+   "titulo": "Finados",
+   "tipo": "feriado",
+   "inicio": "2027-11-02",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-11-15",
+   "titulo": "Proclamação da República",
+   "tipo": "feriado",
+   "inicio": "2027-11-15",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-11-20",
+   "titulo": "Dia da Consciência Negra",
+   "tipo": "feriado",
+   "inicio": "2027-11-20",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2027-11-22",
+   "titulo": "Aniversário de Niterói",
+   "tipo": "feriado",
+   "inicio": "2027-11-22",
+   "fim": null,
+   "esfera": "Municipal (Niterói)"
+  },
+  {
+   "id": "fer-2027-12-25",
+   "titulo": "Natal",
+   "tipo": "feriado",
+   "inicio": "2027-12-25",
+   "fim": null,
+   "esfera": "Nacional"
+  }
+ ]
+}
