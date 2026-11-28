@@ -21,7 +21,6 @@ def data(s):
 L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EAU em Movimento//Calendario Participativo//PT", "CALSCALE:GREGORIAN",
      "METHOD:PUBLISH", "X-WR-CALNAME:Reforma Curricular EAU", "X-WR-TIMEZONE:America/Sao_Paulo"]
 for e in dados["eventos"]:
-    if e["camada"] == "sobrecarga": continue  # faixa de fundo: só no site
     k, ini = data(e["inicio"])
     fim = data(e["fim"])[1] if e.get("fim") else None
     L += ["BEGIN:VEVENT", f"UID:{e['uid']}", f"SEQUENCE:{e.get('sequence', 0)}",
@@ -34,7 +33,8 @@ for e in dados["eventos"]:
         L.append("DTSTART;TZID=America/Sao_Paulo:" + ini.strftime("%Y%m%dT%H%M%S"))
         L.append("DTEND;TZID=America/Sao_Paulo:" + fim.strftime("%Y%m%dT%H%M%S"))
     if e.get("local"): L.append(f"LOCATION:{esc(e['local'])}")
-    desc = "\n".join("- " + p for p in e.get("pauta", []))
+    linhas = [f"{r}: {e[c]}" for c, r in (("disciplina", "Disciplina"), ("periodo", "Período")) if e.get(c)] + ["- " + p for p in e.get("pauta", [])]
+    desc = chr(10).join(linhas)
     L.append("DESCRIPTION:" + esc((desc + "\n\n" if desc else "") + "Datas deliberadas em assembleia. Calendário: EAU em Movimento."))
     L.append("STATUS:" + ("TENTATIVE" if e["status"] in ("proposto", "sem_resposta") else "CONFIRMED"))
     L.append("END:VEVENT")
