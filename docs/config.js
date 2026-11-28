@@ -3,5 +3,5 @@
 window.CONFIG = {
   SUPABASE_URL: 'https://hxfxdsrnxlrmvwomlszo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_CWK1Mv6SKtFox4nJIPciSw_P6Y7ve9m', // chave "anon public"
-  CONTACT_EMAIL: 'jo_giorno@id.uff.br', // e-mail para propostas de datas/atividades do calendário (exibido na página)
+  CONTACT_EMAIL: 'estudantesexaustosdaeau@gmail.com', // e-mail para propostas de datas/atividades do calendário (exibido na página)
 };

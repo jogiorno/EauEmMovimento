@@ -87,7 +87,6 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
       <label style="--c:#2e7d32"><input type="checkbox" value="entrega" checked> Entregas</label>
       <label style="--c:#3d9a8b"><input type="checkbox" value="feriado" checked> Feriados</label>
     </div>
-    <button class="lk" type="button" id="bSobre">Sobre este calendário</button>
   </aside>
   <section class="cal">
     <div class="gtb">
@@ -192,10 +191,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
   dlg.addEventListener('close', () => { aberto = null; });
 
   const emailHtml = mail ? '<a class="l" href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>' : 'O e-mail de contato será divulgado em breve.';
-  const abrirProp = () => abrir('<h3>Propor atividade ou pauta</h3>' +
-    '<p><strong>Todas as datas do calendário são deliberadas em assembleia.</strong> Datas e atividades podem ser propostas por e-mail; o coletivo que administra o site leva cada proposta à próxima assembleia, e é ela que decide. A proposta <strong>não é publicada automaticamente</strong>.</p>' +
-    '<p>Quem pode propor: estudantes, coletivos, GTs da reforma, laboratórios, grupos de pesquisa e projetos de extensão. Conte no e-mail <strong>quem propõe</strong>, <strong>o que é a atividade ou pauta</strong>, uma <strong>janela de data sugerida</strong>, <strong>quem organiza</strong> e <strong>como contatar</strong>, em até cinco linhas.</p>' +
-    '<p>E-mail para propostas: ' + emailHtml + '</p>');
+  const abrirProp = () => abrir('<h3>Como propor</h3><p>Encaminhe um e-mail com suas propostas, críticas, dúvidas e outros tipos de comunicação para:</p><p><strong>' + emailHtml + '</strong></p>');
   const abrirAss = () => abrir('<h3>Assinar o calendário</h3>' +
     '<p>Assine uma vez e as datas aparecem, e se atualizam, no calendário do seu celular ou computador. Quando uma reunião é remarcada, o evento muda no seu aplicativo em vez de duplicar. O Google Calendar costuma atualizar agendas externas a cada <strong>12 a 24 horas</strong>; mudanças de sala em cima da hora continuam sendo avisadas também nos canais rápidos. Feriados não vão no feed.</p>' +
     '<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(WEBCAL) + '">Google Calendar</a><a class="btn o" href="' + esc(WEBCAL) + '">Apple / Outlook / celular</a><button class="btn o" type="button" id="cp">Copiar link do feed</button></div><div class="aviso" id="cpm" role="status"></div>',
@@ -205,7 +201,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
     '<p><strong>Todas as datas daqui são deliberadas em assembleia.</strong> Só entram (1) as datas oficiais das instâncias institucionais, (2) as datas deliberadas em assembleia e (3) as atividades com grupo organizador identificável e aprovadas coletivamente. Nenhuma data entra por decisão de uma pessoa só, nem por formulário aberto.</p>' +
     '<p><strong>Datas e atividades podem ser propostas por e-mail.</strong> O coletivo que administra o site leva cada proposta à próxima assembleia.</p>' +
     '<h3 class="s">Próximos passos</h3><p>Pretendemos <strong>atualizar o calendário com as datas de provas e entregas</strong> das disciplinas, para que fique visível quando uma reunião decisiva cai em plena semana de entregas. Pretendemos também <strong>criar enquetes</strong> para ter uma noção da viabilidade das datas dos eventos ligados à reforma curricular: antes de uma proposta ir à assembleia, os estudantes poderão sinalizar, sem cadastro e sem texto livre, se conseguem comparecer, se têm aula ou trabalho, ou se o deslocamento é inviável. Essas respostas orientam a conversa, e a decisão continua sendo da assembleia.</p><h3 class="s">Quem mantém</h3><p>A manutenção técnica e editorial é do coletivo que administra o site, em nome da assembleia. O histórico de alterações das datas é público no <a class="l" href="https://github.com/jogiorno/EauEmMovimento/commits/main/docs/eventos.json" target="_blank" rel="noopener">repositório do projeto</a>, e cada evento realizado é atualizado, com a relatoria anexada, em até 72 horas.</p>');
-  $('bProp2').onclick = abrirProp; $('bAss').onclick = abrirAss; $('bSobre').onclick = $('bSobre2').onclick = abrirSobre;
+  $('bProp2').onclick = abrirProp; $('bAss').onclick = abrirAss; $('bSobre2').onclick = abrirSobre;
 
   const chip = e => '<button type="button" class="chip' + (e.inicio.length > 10 ? ' t' : '') + (e.status === 'realizado' ? ' p' : '') + '" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.tipo] + '" title="' + esc(e.titulo) + '">' + esc((horaDe(e) ? horaDe(e) + ' ' : '') + e.titulo) + '</button>';
   const mes = () => {
