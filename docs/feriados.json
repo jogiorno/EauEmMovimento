@@ -2,6 +2,14 @@
  "_leia_me": "Feriados exibidos só como referência no calendário (não entram no reforma.ics e não são deliberados em assembleia). Fontes: calendário nacional; Lei Estadual 5.198/2008 (São Jorge); Niterói: aniversário da cidade em 22/11. Conferir a lista a cada ano.",
  "feriados": [
   {
+   "id": "fer-2026-12-25",
+   "titulo": "Natal",
+   "tipo": "feriado",
+   "inicio": "2026-12-25",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
    "id": "fer-2027-01-01",
    "titulo": "Confraternização Universal",
    "tipo": "feriado",

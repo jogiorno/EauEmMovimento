@@ -34,7 +34,7 @@ a.l{color:var(--acc);font-weight:600}
 #gv{flex:1;display:flex;flex-direction:column;min-height:0}
 .mg{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(104px,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:10px 0 0 0}
 .dc{padding:4px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;cursor:default;min-width:0}
-.dc.fo{background:#fafafb}.dc.fo .dn{color:#aab0b8}
+.dc.fo{background:#fafafb}.dc.fim{background:#fff3f4}.fimr{background:var(--fg);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;margin-left:6px}.dc.fo .dn{color:#aab0b8}
 .dh{text-align:center}.wd{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .dn{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:12px;border-radius:12px;padding:0 4px;margin-bottom:2px}.dn.hj{background:var(--acc);color:#fff;font-weight:600}
 .cs{display:flex;flex-direction:column;gap:2px}
@@ -70,12 +70,11 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
  .fil{flex-direction:row;flex-wrap:wrap;gap:4px}.fil label{border:1px solid var(--line);border-radius:99px;padding:4px 10px}.side h4{display:none}
  .dc{padding:2px}.chip{font-size:0;display:inline-block;width:8px;height:8px;padding:0;border-radius:50%;margin:1px}.chip.t:before{display:none}.chip.t{background:var(--c)}.cs{flex-direction:row;flex-wrap:wrap}.mais{width:auto;font-size:10px}.dn{font-size:11px}.ar{flex-wrap:wrap}.mg{grid-auto-rows:minmax(64px,1fr)}.gtb h1{font-size:19px}}
 </style></head><body>
-<nav><img src="logo.png" alt=""><b>EAU EM MOVIMENTO</b><a href="index.html">Mapa</a><a href="dashboard.html">Dados</a><a href="meu-trajeto.html">Meu trajeto</a><span class="sp"></span><small>Arquitetura e Urbanismo · UFF Praia Vermelha</small></nav>
+<nav><img src="logo.png" alt=""><b>EAU EM MOVIMENTO</b><a href="index.html">Mapa</a><a href="dashboard.html">Dados</a><a class="on" href="calendario.html">Calendário</a><a href="meu-trajeto.html">Meu trajeto</a><span class="sp"></span><small>Arquitetura e Urbanismo · UFF Praia Vermelha</small></nav>
 <div class="app">
   <aside class="side">
     <div class="row2" style="display:flex;flex-direction:column;gap:8px">
       <button class="btn" type="button" id="bAss">Assinar calendário</button>
-      <button class="btn o" type="button" id="bProp">Propor atividade</button>
     </div>
     <div class="mini" id="mini"></div>
     <h4>Calendários</h4>
@@ -95,7 +94,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
       <button class="btn o" type="button" id="hoje">Hoje</button>
       <button class="ic" type="button" id="ant" aria-label="Mês anterior">&#8249;</button><button class="ic" type="button" id="prox" aria-label="Próximo mês">&#8250;</button>
       <h1 id="mes"></h1><span class="sp"></span>
-      <div class="vw" id="vw"><button type="button" data-v="mes" class="on">Mês</button><button type="button" data-v="agenda">Agenda</button></div>
+      <span class="fimr" id="fimr" hidden>Fim da reforma curricular · julho de 2027</span>
     </div>
     <div class="nt"><strong>Todas as datas são deliberadas em assembleia.</strong> Datas e atividades podem ser propostas por e-mail; o coletivo que administra o site as leva à próxima assembleia. <button type="button" id="bProp2">Como propor</button> · <button type="button" id="bSobre2">Saiba mais</button></div>
     <div id="gv"></div>
@@ -105,12 +104,13 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
 <script src="config.js"></script>
 <script>
 (() => {
-  const NOMES = { oficial: 'Instância oficial', assembleia: 'Assembleia', seminario: 'Seminário', plenaria: 'Plenária', prova: 'Prova', entrega: 'Entrega', feriado: 'Feriado' };
+  const NOMES = { oficial: 'Instância oficial', assembleia: 'Assembleia', seminario: 'Seminário', plenaria: 'Plenária', prova: 'Prova', entrega: 'Entrega', feriado: 'Feriado', marco: 'Marco' };
+  const SEMST = ['feriado', 'marco'];
   const ACAD = ['prova', 'entrega'];
   const ACESSO = { aberto: 'Aberto a discentes', restrito: 'Restrito ao NDE', hibrido: 'Híbrido / online' };
   const STATUS = { confirmado: 'Confirmado', proposto: 'Proposto em assembleia', sem_resposta: 'Sem resposta da Coordenação/NDE', realizado: 'Realizado' };
   const OPC = [['consigo', 'Consigo ir', '#2e7d32'], ['aula', 'Tenho aula', '#1565c0'], ['trabalho', 'Trabalho / estágio', '#b26a00'], ['deslocamento', 'Deslocamento inviável', '#d6001c']];
-  const COR = { oficial: '#d6001c', assembleia: '#1565c0', seminario: '#00838f', plenaria: '#6a1b9a', prova: '#b26a00', entrega: '#2e7d32', feriado: '#3d9a8b' };
+  const COR = { oficial: '#d6001c', assembleia: '#1565c0', seminario: '#00838f', plenaria: '#6a1b9a', prova: '#b26a00', entrega: '#2e7d32', feriado: '#3d9a8b', marco: '#14171c' };
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const C = window.CONFIG || {}, $ = id => document.getElementById(id);
@@ -159,23 +159,23 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
       .then(render, () => { alert('Não foi possível registrar agora. Tente novamente mais tarde.'); });
   };
 
-  let EV = [], vista = 'mes', aberto = null;
+  let EV = [], aberto = null;
   const hojeD = meia(new Date());
   const MIN = new Date(2026, 10, 1), MAX = new Date(2027, 11, 1);   // navegação: nov/2026 a dez/2027
   const noIntervalo = d => new Date(Math.min(Math.max(new Date(d.getFullYear(), d.getMonth(), 1), MIN), MAX));
   let cur = noIntervalo(hojeD);
-  const filtros = () => [...document.querySelectorAll('#fil input:checked')].map(i => i.value);
+  const filtros = () => [...document.querySelectorAll('#fil input:checked')].map(i => i.value).concat('marco');
   const dias = e => { const a = meia(D(e.inicio)); let b = e.fim ? meia(D(e.fim)) : a; if (b < a) b = a; const r = []; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) r.push(key(d)); return r; };
   const porDia = lista => { const m = {}; lista.forEach(e => dias(e).forEach(k => (m[k] = m[k] || []).push(e))); return m; };
   const horaDe = e => e.inicio.length > 10 ? D(e.inicio).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
   const badges = e => '<div class="bd"><span class="b" style="border-color:' + COR[e.tipo] + ';color:' + COR[e.tipo] + '">' + esc(NOMES[e.tipo]) + '</span>' +
-    (e.tipo === 'feriado' ? '<span class="b">' + esc(e.esfera) + '</span>' : '<span class="b">' + esc(ACESSO[e.acesso] || '') + '</span><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span>') + '</div>';
+    (SEMST.includes(e.tipo) ? '<span class="b">' + esc(e.esfera) + '</span>' : '<span class="b">' + esc(ACESSO[e.acesso] || '') + '</span><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span>') + '</div>';
   const memoria = e => { const mem = e.links_memoria || [];
     return e.status !== 'realizado' ? '' : mem.length ? '<ul>' + mem.map(m => '<li><a class="l" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.rotulo) + '</a></li>').join('') + '</ul>' : '<div class="aviso">Ata oficial e relatoria estudantil serão anexadas aqui em até 72 horas.</div>'; };
   const detalhe = e => badges(e) + (e.disciplina || e.periodo ? '<div class="dt"><strong>' + (e.disciplina ? 'Disciplina: ' + esc(e.disciplina) : '') + '</strong>' + (e.disciplina && e.periodo ? ' · ' : '') + (e.periodo ? esc(e.periodo) : '') + '</div>' : '') +
     '<div class="dt">' + esc(fmt(e)) + (e.local ? ' · ' + esc(e.local) : '') + '</div>' +
     ((e.pauta || []).length ? '<ul>' + e.pauta.slice(0, 3).map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + memoria(e) + (e.nota ? '<div class="aviso">' + esc(e.nota) + '</div>' : '') +
-    (ACAD.includes(e.tipo) || e.tipo === 'feriado' || e.status === 'realizado' ? '' : termo(e));
+    (ACAD.includes(e.tipo) || SEMST.includes(e.tipo) || e.status === 'realizado' ? '' : termo(e));
 
   // janelas (estilo Google Agenda)
   const dlg = $('dlg');
@@ -201,11 +201,11 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
     '<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(WEBCAL) + '">Google Calendar</a><a class="btn o" href="' + esc(WEBCAL) + '">Apple / Outlook / celular</a><button class="btn o" type="button" id="cp">Copiar link do feed</button></div><div class="aviso" id="cpm" role="status"></div>',
     null, () => { $('cp').onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(FEED) : Promise.reject()).then(() => $('cpm').textContent = 'Link copiado. No Google Calendar: Outras agendas → Por URL, e cole.', () => $('cpm').textContent = 'Copie manualmente: ' + FEED); });
   const abrirSobre = () => abrir('<h3>Calendário participativo da reforma curricular</h3>' +
-    '<p>A reforma curricular da EAU vai até <strong>julho de 2027</strong>. Este calendário reúne as datas das instâncias oficiais, das assembleias, dos seminários e das plenárias, e também as provas e entregas da graduação, para que fique visível quando uma reunião decisiva cai em plena semana de entregas. Os feriados (nacionais, do estado do Rio e de Niterói) aparecem só como referência.</p>' +
+    '<p>A reforma curricular da EAU vai até <strong>julho de 2027</strong>. Este calendário reúne as datas das instâncias oficiais, das assembleias, dos seminários e das plenárias. Os feriados (nacionais, do estado do Rio e de Niterói) aparecem só como referência.</p>' +
     '<p><strong>Todas as datas daqui são deliberadas em assembleia.</strong> Só entram (1) as datas oficiais das instâncias institucionais, (2) as datas deliberadas em assembleia e (3) as atividades com grupo organizador identificável e aprovadas coletivamente. Nenhuma data entra por decisão de uma pessoa só, nem por formulário aberto.</p>' +
     '<p><strong>Datas e atividades podem ser propostas por e-mail.</strong> O coletivo que administra o site leva cada proposta à próxima assembleia.</p>' +
-    '<h3 class="s">Quem mantém</h3><p>A manutenção técnica e editorial é do coletivo que administra o site, em nome da assembleia. O histórico de alterações das datas é público no <a class="l" href="https://github.com/jogiorno/EauEmMovimento/commits/main/docs/eventos.json" target="_blank" rel="noopener">repositório do projeto</a>, e cada evento realizado é atualizado, com a relatoria anexada, em até 72 horas.</p>');
-  $('bProp').onclick = $('bProp2').onclick = abrirProp; $('bAss').onclick = abrirAss; $('bSobre').onclick = $('bSobre2').onclick = abrirSobre;
+    '<h3 class="s">Próximos passos</h3><p>Pretendemos <strong>atualizar o calendário com as datas de provas e entregas</strong> das disciplinas, para que fique visível quando uma reunião decisiva cai em plena semana de entregas. Pretendemos também <strong>criar enquetes</strong> para ter uma noção da viabilidade das datas dos eventos ligados à reforma curricular: antes de uma proposta ir à assembleia, os estudantes poderão sinalizar, sem cadastro e sem texto livre, se conseguem comparecer, se têm aula ou trabalho, ou se o deslocamento é inviável. Essas respostas orientam a conversa, e a decisão continua sendo da assembleia.</p><h3 class="s">Quem mantém</h3><p>A manutenção técnica e editorial é do coletivo que administra o site, em nome da assembleia. O histórico de alterações das datas é público no <a class="l" href="https://github.com/jogiorno/EauEmMovimento/commits/main/docs/eventos.json" target="_blank" rel="noopener">repositório do projeto</a>, e cada evento realizado é atualizado, com a relatoria anexada, em até 72 horas.</p>');
+  $('bProp2').onclick = abrirProp; $('bAss').onclick = abrirAss; $('bSobre').onclick = $('bSobre2').onclick = abrirSobre;
 
   const chip = e => '<button type="button" class="chip' + (e.inicio.length > 10 ? ' t' : '') + (e.status === 'realizado' ? ' p' : '') + '" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.tipo] + '" title="' + esc(e.titulo) + '">' + esc((horaDe(e) ? horaDe(e) + ' ' : '') + e.titulo) + '</button>';
   const mes = () => {
@@ -213,23 +213,13 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
     const ini = new Date(y, m, 1 - new Date(y, m, 1).getDay()), semanas = Math.ceil((new Date(y, m, 1).getDay() + new Date(y, m + 1, 0).getDate()) / 7);
     let h = '<div class="mg">';
     for (let i = 0; i < semanas * 7; i++) {
-      const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), k = key(d), l = (pd[k] || []).slice().sort((a, b) => (b.tipo === 'feriado') - (a.tipo === 'feriado')), fora = d.getMonth() !== m;
-      h += '<div class="dc' + (fora ? ' fo' : '') + '" data-d="' + k + '"><div class="dh">' + (i < 7 ? '<span class="wd">' + SEM[i] + '</span>' : '') + '<span class="dn' + (+d === +hojeD ? ' hj' : '') + '">' + (d.getDate() === 1 ? d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3) : d.getDate()) + '</span></div>' +
+      const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), k = key(d), l = (pd[k] || []).slice().sort((a, b) => SEMST.includes(b.tipo) - SEMST.includes(a.tipo)), fora = d.getMonth() !== m, fim = !fora && y === 2027 && m === 6;
+      h += '<div class="dc' + (fora ? ' fo' : '') + (fim ? ' fim' : '') + '" data-d="' + k + '"><div class="dh">' + (i < 7 ? '<span class="wd">' + SEM[i] + '</span>' : '') + '<span class="dn' + (+d === +hojeD ? ' hj' : '') + '">' + (d.getDate() === 1 ? d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3) : d.getDate()) + '</span></div>' +
         '<div class="cs">' + l.slice(0, 3).map(chip).join('') + (l.length > 3 ? '<button type="button" class="mais" data-d="' + k + '">+' + (l.length - 3) + ' mais</button>' : '') + '</div></div>';
     }
     h += '</div>';
     if (!vis.some(e => dias(e).some(k => k.slice(0, 7) === y + '-' + pad(m + 1)))) h += '<div class="vazio">Nenhum evento publicado em ' + MESES[m] + ' ainda. As datas aparecem aqui assim que forem deliberadas em assembleia ou divulgadas pelas instâncias oficiais.</div>';
     return h;
-  };
-  const agenda = () => {
-    const vis = EV.filter(e => filtros().includes(e.tipo)).sort((a, b) => D(a.inicio) - D(b.inicio));
-    if (!vis.length) return '<div class="vazio">Nenhum evento publicado ainda.</div>';
-    let ult = '', h = '<div class="ag">';
-    vis.forEach(e => { const t = D(e.inicio).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      if (t !== ult) { h += '<div class="ad">' + esc(t) + '</div>'; ult = t; }
-      h += '<button type="button" class="ar' + (e.status === 'realizado' ? ' p' : '') + '" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.tipo] + '"><span class="ah">' + esc(horaDe(e) || 'dia todo') + '</span><b>' + esc(e.titulo) + (e.disciplina ? ' <small>· ' + esc(e.disciplina) + (e.periodo ? ', ' + esc(e.periodo) : '') + '</small>' : '') + '</b>' +
-        (e.tipo === 'feriado' ? '<span class="b">' + esc(e.esfera) + '</span>' : '<span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span>') + '</button>'; });
-    return h + '</div>';
   };
   const mini = () => {
     const y = cur.getFullYear(), m = cur.getMonth(), pd = porDia(EV.filter(e => filtros().includes(e.tipo)));
@@ -238,28 +228,26 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
     for (let i = 0; i < semanas * 7; i++) { const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), k = key(d);
       h += '<button type="button" data-d="' + k + '" class="' + (d.getMonth() !== m ? 'fo ' : '') + (+d === +hojeD ? 'hj ' : '') + (pd[k] ? 'ev' : '') + '">' + d.getDate() + '</button>'; }
     $('mini').innerHTML = h + '</div>';
-    $('mini').querySelectorAll('[data-n]').forEach(b => b.onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + (+b.dataset.n), 1); vista = 'mes'; sincVista(); render(); });
-    $('mini').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const d = new Date(b.dataset.d + 'T00:00:00'); if (d >= MIN && d < new Date(2028, 0, 1)) { cur = new Date(d.getFullYear(), d.getMonth(), 1); vista = 'mes'; sincVista(); render(); if (pd[b.dataset.d]) abrirDia(b.dataset.d); } });
+    $('mini').querySelectorAll('[data-n]').forEach(b => b.onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + (+b.dataset.n), 1); render(); });
+    $('mini').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const d = new Date(b.dataset.d + 'T00:00:00'); if (d >= MIN && d < new Date(2028, 0, 1)) { cur = new Date(d.getFullYear(), d.getMonth(), 1); render(); if (pd[b.dataset.d]) abrirDia(b.dataset.d); } });
   };
   const grade = () => {
-    $('mes').textContent = vista === 'mes' ? cap(MESES[cur.getMonth()]) + ' de ' + cur.getFullYear() : 'Agenda';
+    $('mes').textContent = cap(MESES[cur.getMonth()]) + ' de ' + cur.getFullYear();
+    $('fimr').hidden = !(cur.getFullYear() === 2027 && cur.getMonth() === 6);
     $('ant').disabled = cur <= MIN; $('prox').disabled = cur >= MAX;
-    $('ant').style.visibility = $('prox').style.visibility = vista === 'mes' ? '' : 'hidden';
-    $('gv').innerHTML = vista === 'mes' ? mes() : agenda();
+    $('gv').innerHTML = mes();
     $('gv').querySelectorAll('[data-ev]').forEach(b => b.onclick = ev => { ev.stopPropagation(); abrirEv(b.dataset.ev); });
     $('gv').querySelectorAll('.mais').forEach(b => b.onclick = ev => { ev.stopPropagation(); abrirDia(b.dataset.d); });
     $('gv').querySelectorAll('.dc').forEach(c => c.onclick = () => { if (c.querySelector('.chip')) abrirDia(c.dataset.d); });
   };
   const render = () => { grade(); mini(); if (aberto && dlg.open) abrirEv(aberto); };
-  const sincVista = () => document.querySelectorAll('#vw button').forEach(b => b.classList.toggle('on', b.dataset.v === vista));
 
   $('fil').addEventListener('change', render);
-  $('hoje').onclick = () => { cur = noIntervalo(hojeD); vista = 'mes'; sincVista(); render(); };
+  $('hoje').onclick = () => { cur = noIntervalo(hojeD); render(); };
   $('ant').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); render(); };
   $('prox').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); render(); };
-  document.querySelectorAll('#vw button').forEach(b => b.onclick = () => { vista = b.dataset.v; sincVista(); grade(); });
   Promise.all([fetch('eventos.json', { cache: 'no-cache' }).then(r => r.json()), fetch('feriados.json').then(r => r.json()).catch(() => ({}))])
-    .then(([j, f]) => { EV = (j.eventos || []).concat(f.feriados || []); return carregar(); }).then(render)
+    .then(([j, f]) => { EV = (j.eventos || []).concat(f.feriados || [], [{ id: 'fim-reforma', titulo: 'Fim da reforma curricular', tipo: 'marco', inicio: j.prazo_reforma || '2027-07-31', fim: null, esfera: 'Prazo final', nota: 'Julho de 2027 é o horizonte para a conclusão da reforma curricular da EAU.' }]); return carregar(); }).then(render)
     .catch(() => { $('gv').innerHTML = '<div class="vazio">Não foi possível carregar o calendário agora.</div>'; });
 })();
 </script>
