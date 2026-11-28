@@ -45,7 +45,19 @@ DB.list().then(es => {
   $('#n').textContent = es.length;
   for (const e of es)
     L.polyline([e.home, [UFF.lat, UFF.lng]], { color: redShade(e.id), weight: lineW(e.commuteMin), opacity: 0.85, interactive: false }).addTo(lines);
+  fitAll(es);
 }).catch(e => msg(e.message));
+
+// Ao abrir, enquadra todas as linhas por completo, descontando a área coberta pelo painel (à esquerda no computador, embaixo no celular).
+function fitAll(es) {
+  if (!es.length) return;
+  const b = L.latLngBounds([[UFF.lat, UFF.lng]]);
+  es.forEach(e => b.extend(e.home));
+  const p = $('#panel'), w = map.getSize().x, h = map.getSize().y, mobile = window.matchMedia('(max-width:720px)').matches;
+  const tl = mobile ? [24, 70] : [(p ? p.offsetWidth : 360) + 50, 40];
+  const br = mobile ? [24, (p ? Math.min(p.offsetHeight, h * 0.58) : 0) + 24] : [60, 40];
+  map.fitBounds(b, { paddingTopLeft: tl, paddingBottomRight: br, maxZoom: 13, animate: false });
+}
 
 let home = null, marker = null;
 // Um trajeto por dispositivo: o envio fica guardado no navegador (página "Meu trajeto") e trava novos envios.
