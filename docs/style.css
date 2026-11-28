@@ -6,13 +6,13 @@ h1,h2,h3,nav b,nav a,.kpi b,.stat b{font-family:Manrope,system-ui,sans-serif;fon
 /* barra superior padronizada: mesma altura em todas as páginas; a linha de base do menu coincide com a da linha "EAU" do nome */
 nav{--acc:#d6001c;--mute:#5d6672;display:flex;align-items:baseline;gap:clamp(14px,3vw,36px);height:76px;padding:14px clamp(12px,3vw,40px) 0;box-sizing:border-box;border-bottom:1px solid #e2e4e8;background:#fff;color:#14171c;overflow:hidden;position:sticky;top:0;z-index:2000}
 nav a.brand{display:grid;justify-items:start;color:#14171c;text-decoration:none;flex:none;line-height:1}
-nav a.brand span{display:block;font:700 13px Manrope,system-ui,sans-serif;letter-spacing:.14em;margin-top:9px;white-space:nowrap}
+nav a.brand span{display:block;font:500 15px 'Lexend Deca',Manrope,system-ui,sans-serif;letter-spacing:.02em;margin-top:8px;white-space:nowrap}
 .eau{display:block;height:30px;width:auto;overflow:visible;color:#14171c}.eau .eE{font:italic 717px 'Libre Baskerville',Georgia,serif}.eau .eA{font:500 780px Outfit,Manrope,system-ui,sans-serif}
 nav>a:not(.brand){font-size:clamp(11px,1.5vw + 5px,19px);color:var(--mute);text-decoration:none;white-space:nowrap}nav a.on{color:var(--acc)}nav .sp{flex:1}
 nav small{font-size:16px;color:var(--mute);white-space:nowrap}
 @media(max-width:1100px){nav small{display:none}}
-@media(max-width:720px){nav{height:64px;padding-top:10px}.eau{height:24px}nav a.brand span{font-size:10px;margin-top:7px}}
-@media(max-width:400px){nav{gap:10px;padding-left:10px;padding-right:10px}.eau{height:20px}nav a.brand span{font-size:8.5px;letter-spacing:.1em;margin-top:6px}nav>a:not(.brand){font-size:10.5px}}
+@media(max-width:720px){nav{height:64px;padding-top:10px}.eau{height:24px}nav a.brand span{font-size:12px;margin-top:6px}}
+@media(max-width:400px){nav{gap:10px;padding-left:10px;padding-right:10px}.eau{height:20px}nav a.brand span{font-size:10px;letter-spacing:0;margin-top:5px}nav>a:not(.brand){font-size:10.5px}}
 /* rodapé com os dois logos */
 footer.logos{flex:none;display:flex;justify-content:center;align-items:center;gap:56px;padding:56px 16px;border-top:1px solid #e2e4e8;background:#fff}
 footer.logos img{height:104px;width:auto;display:block}footer.logos a{display:block}
