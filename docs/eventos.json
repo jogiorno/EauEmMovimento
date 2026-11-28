@@ -1,0 +1,20 @@
+{
+  "_leia_me": "Fonte única do calendário. Edite aqui; o reforma.ics é gerado a partir deste arquivo (scripts/gerar_ics.py). camada: oficial | mobilizacao | sobrecarga. acesso: aberto | restrito | hibrido. status: confirmado | proposto | sem_resposta | realizado. 'inicio'/'fim' em AAAA-MM-DD ou AAAA-MM-DDTHH:MM (horário de Brasília). Ao remarcar um evento, mantenha o 'uid' e some 1 ao 'sequence'.",
+  "prazo_reforma": "2027-07-31",
+  "eventos": [
+    {
+      "id": "assembleia-2026-11-19",
+      "uid": "assembleia-2026-11-19@eauemmovimento",
+      "sequence": 0,
+      "titulo": "Assembleia Estudantil sobre a Reforma Curricular",
+      "camada": "mobilizacao",
+      "inicio": "2026-11-19",
+      "fim": null,
+      "local": "",
+      "acesso": "aberto",
+      "status": "realizado",
+      "pauta": ["Manifesto sobre a Reforma Curricular"],
+      "links_memoria": []
+    }
+  ]
+}

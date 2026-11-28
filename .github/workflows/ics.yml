@@ -1,0 +1,19 @@
+name: Gerar reforma.ics
+on:
+  push:
+    branches: [main]
+    paths: ['docs/eventos.json', 'scripts/gerar_ics.py']
+permissions:
+  contents: write
+jobs:
+  ics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/gerar_ics.py
+      - name: Commit do .ics
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/reforma.ics
+          git diff --cached --quiet || (git commit -m "Atualiza reforma.ics" && git push)

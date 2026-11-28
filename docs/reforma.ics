@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EAU em Movimento//Calendario Participativo//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Reforma Curricular EAU
+X-WR-TIMEZONE:America/Sao_Paulo
+BEGIN:VEVENT
+UID:assembleia-2026-11-19@eauemmovimento
+SEQUENCE:0
+DTSTAMP:20261128T215141Z
+SUMMARY:Assembleia Estudantil sobre a Reforma Curricular
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+DESCRIPTION:- Manifesto sobre a Reforma Curricular\n\nDatas deliberadas em 
+ assembleia. Calendário: EAU em Movimento.
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

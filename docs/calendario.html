@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EAU em Movimento – Calendário participativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{min-height:100%}body{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1;width:100%;max-width:820px;margin:0 auto;padding:48px 24px 80px}
+h1{margin:0 0 24px;font-size:34px;line-height:1.2}
+h2{margin:56px 0 14px;font-size:20px;letter-spacing:.04em}
+main p{color:var(--mute);font-size:15px;line-height:1.9;margin:0 0 18px}
+main p strong{color:var(--fg)}
+.call{border-left:3px solid var(--acc);padding-left:20px;margin:28px 0}.call p{color:var(--fg)}
+a.l{color:var(--acc);font-weight:600}
+.btn{display:inline-block;padding:10px 18px;background:var(--acc);color:#fff;text-decoration:none;font:600 14px 'Geist Mono',monospace;border:0;border-radius:6px;cursor:pointer}
+.btn.o{background:none;color:var(--fg);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+/* faixa do tempo */
+.tl{margin:28px 0 8px}.tl .bar{position:relative;height:30px;border:1px solid var(--line);background:#fafafb;overflow:hidden}
+.tl .ov{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#f1d4d8,#f1d4d8 4px,#f8e8ea 4px,#f8e8ea 8px)}
+.tl .ev{position:absolute;top:6px;bottom:6px;width:3px;background:var(--fg)}.tl .ev.of{background:var(--acc)}
+.tl .hj{position:absolute;top:0;bottom:0;width:2px;background:#1565c0}
+.tl .ms{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.tl .cap{font-size:12px;color:var(--mute);margin-top:6px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.fil label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:13px;user-select:none}
+.fil input{accent-color:var(--acc)}
+/* cards */
+.card{border:1px solid var(--line);padding:18px 20px;margin:14px 0;background:#fff}
+.card h3{margin:6px 0 4px;font-size:18px}
+.card .dt{font-size:13px;color:var(--mute)}
+.card ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
+.bd{display:flex;flex-wrap:wrap;gap:6px}
+.b{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);letter-spacing:.03em}
+.b.s-confirmado{border-color:#2e7d32;color:#2e7d32}.b.s-proposto{border-color:#b26a00;color:#b26a00}.b.s-sem_resposta{background:var(--acc);border-color:var(--acc);color:#fff}.b.s-realizado{background:#eceff1;color:#455a64}
+.card.pas{background:#fafafb}.card.pas summary{cursor:pointer}.card.pas summary h3{display:inline}
+.vazio{border:1px dashed var(--line);padding:22px;color:var(--mute);font-size:14px}
+/* termômetro */
+.term{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.term .t{font-size:12px;font-weight:600;letter-spacing:.04em;margin-bottom:8px}
+.term .bt{display:flex;flex-wrap:wrap;gap:8px}
+.term button{font:13px 'Geist Mono',monospace;padding:7px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--fg)}
+.term button:hover{border-color:var(--acc)}.term button[disabled]{opacity:.55;cursor:default}
+.term button.me{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.prop{display:flex;height:16px;margin-top:10px;border:1px solid var(--line)}.prop i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin-top:6px}.leg span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--c)}
+.aviso{font-size:12px;color:var(--mute);margin-top:8px}
+.mail{margin:6px 0;font-size:15px}
+@media(max-width:720px){main{padding:28px 16px 56px}h1{font-size:25px}}
+</style></head><body>
+<nav><img src="logo.png" alt=""><b>EAU EM MOVIMENTO</b><a href="index.html">Mapa</a><a href="dashboard.html">Dados</a><a href="meu-trajeto.html">Meu trajeto</a><span class="sp"></span><small>Arquitetura e Urbanismo · UFF Praia Vermelha</small></nav>
+<main>
+  <h1>Calendário participativo da reforma curricular</h1>
+  <p>A reforma curricular da EAU vai até <strong>julho de 2027</strong>. Este calendário reúne, num só lugar, as datas das instâncias oficiais, as da mobilização estudantil e as semanas em que a graduação já está no limite, para que fique visível quando uma reunião decisiva cai em plena semana de entregas.</p>
+  <div class="call">
+    <p><strong>Todas as datas daqui são deliberadas em assembleia.</strong> Nenhuma data ou atividade entra no calendário por decisão de uma pessoa só, nem por formulário aberto. Só sobem para esta página (1) as datas oficiais das instâncias institucionais, (2) as datas deliberadas em assembleia e (3) as atividades com grupo organizador identificável e aprovadas coletivamente.</p>
+    <p><strong>Datas e atividades podem ser propostas por e-mail.</strong> O coletivo que administra este site leva cada proposta à próxima assembleia, e é ela que decide. Veja <a class="l" href="#propor">como propor</a>.</p>
+  </div>
+
+  <div class="tl" id="tl" aria-hidden="true"></div>
+  <div class="row">
+    <a class="btn" href="#assinar">Assinar calendário (.ics)</a>
+    <a class="btn o" href="#propor">Propor atividade ou pauta</a>
+  </div>
+
+  <h2>Próximos eventos</h2>
+  <div class="fil" id="fil">
+    <label><input type="checkbox" value="oficial" checked> Instâncias oficiais</label>
+    <label><input type="checkbox" value="mobilizacao" checked> Mobilização estudantil</label>
+    <label><input type="checkbox" value="sobrecarga" checked> Sobrecarga acadêmica</label>
+  </div>
+  <div id="fut"></div>
+
+  <h2>Memória: o que já aconteceu</h2>
+  <p>Cada evento realizado vira arquivo público, com a ata oficial e a relatoria estudantil lado a lado.</p>
+  <div id="pas"></div>
+
+  <h2 id="assinar">Assinar o calendário</h2>
+  <p>Assine uma vez e as datas aparecem, e se atualizam, no calendário do seu celular ou computador. Quando uma reunião é remarcada, o evento muda no seu aplicativo em vez de duplicar. O Google Calendar costuma atualizar agendas externas a cada <strong>12 a 24 horas</strong>; mudanças de sala em cima da hora continuam sendo avisadas também nos canais rápidos.</p>
+  <div class="row">
+    <a class="btn" id="gc" target="_blank" rel="noopener">Google Calendar</a>
+    <a class="btn o" id="wc">Apple / Outlook / celular</a>
+    <button class="btn o" type="button" id="cp">Copiar link do feed</button>
+  </div>
+  <p class="aviso" id="cpm" role="status"></p>
+
+  <h2 id="propor">Propor uma atividade ou pauta</h2>
+  <p>Quem pode propor: estudantes, coletivos, GTs da reforma, laboratórios, grupos de pesquisa e projetos de extensão. Escreva para o e-mail abaixo contando <strong>quem propõe</strong>, <strong>o que é a atividade ou pauta</strong>, uma <strong>janela de data sugerida</strong>, <strong>quem organiza</strong> e <strong>como contatar</strong>. Um resumo de até cinco linhas basta.</p>
+  <p>A proposta <strong>não é publicada automaticamente</strong>. O coletivo que administra o site a leva à próxima assembleia; se for aprovada, entra neste calendário.</p>
+  <p class="mail" id="mail"></p>
+
+  <h2>Quem mantém este calendário</h2>
+  <p>A manutenção técnica e editorial é do coletivo que administra o site, em nome da assembleia. Todo o histórico de alterações das datas fica aberto no <a class="l" href="https://github.com/jogiorno/DeslocaEau/commits/main/docs/eventos.json" target="_blank" rel="noopener">repositório do projeto</a>, e cada evento realizado é atualizado, com a relatoria anexada, em até 72 horas.</p>
+  <div class="row"><a class="btn o" href="dashboard.html#mudar">← Voltar para os dados</a></div>
+</main>
+<script src="config.js"></script>
+<script>
+(() => {
+  const NOMES = { oficial: 'Instância oficial', mobilizacao: 'Mobilização estudantil', sobrecarga: 'Sobrecarga acadêmica' };
+  const ACESSO = { aberto: 'Aberto a discentes', restrito: 'Restrito ao NDE', hibrido: 'Híbrido / online' };
+  const STATUS = { confirmado: 'Confirmado', proposto: 'Proposto em assembleia', sem_resposta: 'Sem resposta da Coordenação/NDE', realizado: 'Realizado' };
+  const OPC = [['consigo', 'Consigo ir', '#2e7d32'], ['aula', 'Tenho aula', '#1565c0'], ['trabalho', 'Trabalho / estágio', '#b26a00'], ['deslocamento', 'Deslocamento inviável', '#d6001c']];
+  const C = window.CONFIG || {}, $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const D = s => new Date(s.length === 10 ? s + 'T00:00:00' : s);
+  const fmt = e => {
+    const a = D(e.inicio), b = e.fim ? D(e.fim) : null, hora = e.inicio.length > 10;
+    const dia = d => d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+    const h = d => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    let t = dia(a) + (hora ? ' · ' + h(a) : '');
+    if (b) t += ' → ' + (b.toDateString() === a.toDateString() ? h(b) : dia(b));
+    return t;
+  };
+
+  // feed .ics e e-mail de contato
+  const FEED = new URL('reforma.ics', location.href).href;
+  $('wc').href = FEED.replace(/^https?:/, 'webcal:');
+  $('gc').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(FEED.replace(/^https?:/, 'webcal:'));
+  $('cp').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(FEED) : Promise.reject()).then(() => $('cpm').textContent = 'Link copiado. No Google Calendar: Outras agendas → Por URL, e cole.', () => $('cpm').textContent = 'Copie manualmente: ' + FEED); };
+  const mail = C.CONTACT_EMAIL;
+  $('mail').innerHTML = mail ? 'E-mail para propostas: <a class="l" href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>' : 'O e-mail de contato será divulgado em breve.';
+
+  // termômetro de viabilidade: 1 clique por evento (trava no navegador); só a contagem agregada vai ao banco
+  const base = (C.SUPABASE_URL || '').replace(/\/$/, '') + '/rest/v1/';
+  const H = { apikey: C.SUPABASE_ANON_KEY || '' };
+  if (/^eyJ/.test(H.apikey)) H.Authorization = 'Bearer ' + H.apikey;
+  const meu = id => { try { return localStorage.getItem('term:' + id); } catch (e) { return null; } };
+  let cont = {}, dbOk = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY);
+  const carregar = () => !dbOk ? Promise.resolve() : fetch(base + 'viabilidade_contagem?select=evento_id,opcao,n', { headers: H })
+    .then(r => { if (!r.ok) throw 0; return r.json(); }).then(rows => { cont = {}; rows.forEach(r => (cont[r.evento_id] = cont[r.evento_id] || {})[r.opcao] = r.n); })
+    .catch(() => { dbOk = false; });
+  const termo = e => {
+    const id = e.id, mine = meu(id), c = cont[id] || {}, tot = OPC.reduce((s, o) => s + (c[o[0]] || 0), 0);
+    let h = '<div class="term" data-id="' + esc(id) + '"><div class="t">TERMÔMETRO DE VIABILIDADE</div>';
+    if (!dbOk) return h + '<div class="aviso">O termômetro está indisponível no momento.</div></div>';
+    h += '<div class="bt">' + OPC.map(o => '<button type="button" data-o="' + o[0] + '"' + (mine ? ' disabled' : '') + (mine === o[0] ? ' class="me"' : '') + '>' + o[1] + '</button>').join('') + '</div>';
+    if (mine) {
+      const conf = tot ? Math.round(100 * (tot - (c.consigo || 0)) / tot) : 0;
+      h += '<div class="prop" title="Respostas">' + OPC.map(o => '<i style="width:' + (tot ? 100 * (c[o[0]] || 0) / tot : 0) + '%;background:' + o[2] + '"></i>').join('') + '</div>' +
+        '<div class="leg">' + OPC.map(o => '<span style="--c:' + o[2] + '">' + o[1] + ' ' + (c[o[0]] || 0) + '</span>').join('') + '</div>' +
+        '<div class="aviso">' + conf + '% não conseguem ir · ' + tot + ' resposta' + (tot === 1 ? '' : 's') + '</div>';
+    }
+    return h + '<div class="aviso">Sondagem de disponibilidade, sem cadastro e sem texto livre. Decisões finais são tomadas em assembleia.</div></div>';
+  };
+  const votar = (id, o) => {
+    if (meu(id)) return;
+    fetch(base + 'viabilidade', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ evento_id: id, opcao: o }) })
+      .then(r => { if (!r.ok) throw 0; try { localStorage.setItem('term:' + id, o); } catch (e) {} return carregar(); })
+      .then(render, () => { alert('Não foi possível registrar agora. Tente novamente mais tarde.'); });
+  };
+
+  let EV = [], PRAZO;
+  const card = e => {
+    const past = e.status === 'realizado', mem = e.links_memoria || [];
+    const topo = '<div class="bd"><span class="b">' + esc(NOMES[e.camada]) + '</span><span class="b">' + esc(ACESSO[e.acesso] || '') + '</span><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span></div>';
+    const corpo = '<div class="dt">' + esc(fmt(e)) + (e.local ? ' · ' + esc(e.local) : '') + '</div>' +
+      ((e.pauta || []).length ? '<ul>' + e.pauta.slice(0, 3).map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '');
+    if (past) return '<details class="card pas"><summary><h3>' + esc(e.titulo) + '</h3></summary>' + topo + corpo +
+      (mem.length ? '<ul>' + mem.map(m => '<li><a class="l" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.rotulo) + '</a></li>').join('') + '</ul>' : '<div class="aviso">Ata oficial e relatoria estudantil serão anexadas aqui em até 72 horas.</div>') + '</details>';
+    return '<div class="card">' + topo + '<h3>' + esc(e.titulo) + '</h3>' + corpo + (e.camada === 'sobrecarga' ? '' : termo(e)) + '</div>';
+  };
+  const render = () => {
+    const on = [...document.querySelectorAll('#fil input:checked')].map(i => i.value);
+    const ord = (a, b) => D(a.inicio) - D(b.inicio), vis = EV.filter(e => on.includes(e.camada));
+    const fut = vis.filter(e => e.status !== 'realizado').sort(ord), pas = vis.filter(e => e.status === 'realizado').sort((a, b) => ord(b, a));
+    $('fut').innerHTML = fut.length ? fut.map(card).join('') : '<div class="vazio">Nenhum evento futuro publicado ainda. As datas aparecem aqui assim que forem deliberadas em assembleia ou divulgadas pelas instâncias oficiais.</div>';
+    $('pas').innerHTML = pas.length ? pas.map(card).join('') : '<div class="vazio">Nada por aqui ainda.</div>';
+    document.querySelectorAll('.term button').forEach(b => b.onclick = () => votar(b.closest('.term').dataset.id, b.dataset.o));
+    faixa();
+  };
+  const faixa = () => {
+    const i0 = new Date('2026-11-01T00:00:00'), f0 = new Date(PRAZO + 'T23:59:59'), T = f0 - i0, p = d => Math.max(0, Math.min(100, 100 * (d - i0) / T));
+    let h = '';
+    EV.filter(e => e.camada === 'sobrecarga').forEach(e => { const a = p(D(e.inicio)), b = p(e.fim ? new Date(D(e.fim).getTime() + 864e5) : new Date(D(e.inicio).getTime() + 864e5)); h += '<i class="ov" style="left:' + a + '%;width:' + Math.max(.4, b - a) + '%" title="' + esc(e.titulo) + '"></i>'; });
+    EV.filter(e => e.camada !== 'sobrecarga').forEach(e => { h += '<i class="ev' + (e.camada === 'oficial' ? ' of' : '') + '" style="left:' + p(D(e.inicio)) + '%" title="' + esc(e.titulo) + '"></i>'; });
+    const hoje = new Date(); if (hoje >= i0 && hoje <= f0) h += '<i class="hj" style="left:' + p(hoje) + '%" title="Hoje"></i>';
+    const falta = Math.max(0, Math.ceil((f0 - hoje) / 864e5));
+    $('tl').innerHTML = '<div class="bar">' + h + '</div><div class="ms"><span>nov/2026</span><span>mar/2027</span><span>jul/2027</span></div><div class="cap">Linha azul: hoje' + (falta ? ' · faltam ' + falta + ' dias para o prazo da reforma' : '') + ' · faixas listradas: sobrecarga acadêmica · traços: eventos</div>';
+  };
+
+  document.getElementById('fil').addEventListener('change', render);
+  fetch('eventos.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { EV = j.eventos || []; PRAZO = j.prazo_reforma || '2027-07-31'; return carregar(); }).then(render)
+    .catch(() => { $('fut').innerHTML = '<div class="vazio">Não foi possível carregar o calendário agora.</div>'; });
+})();
+</script>
+</body></html>
