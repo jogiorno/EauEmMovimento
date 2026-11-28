@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-html,body{height:100%}body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.vp{height:calc(100vh - var(--navh));height:calc(100dvh - var(--navh));display:flex;flex-direction:column}
 #wrap{flex:1;position:relative;min-height:0}#map{position:absolute;inset:0;background:#0b0d11}
 #panel{position:absolute;z-index:1000;top:20px;left:20px;width:360px;max-width:calc(100% - 40px);max-height:calc(100% - 40px);overflow:auto;
  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 26px;box-shadow:0 6px 24px #0006}
@@ -32,7 +32,7 @@ html,body{height:100%}body{display:flex;flex-direction:column;height:100vh;heigh
 .dark-tiles{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.75) saturate(.25)}
 </style></head><body class="map">
 <nav><a class="brand" href="index.html" aria-label="EAU em Movimento"><b>EAU</b><span>EM MOVIMENTO</span></a><a class="on" href="index.html">Mapa</a><a href="dashboard.html">Dados</a><a href="calendario.html">Calendário</a><a href="meu-trajeto.html">Meu trajeto</a><span class="sp"></span><small>Arquitetura e Urbanismo · UFF Praia Vermelha</small></nav>
-<div id="wrap"><div id="map"></div>
+<div class="vp"><div id="wrap"><div id="map"></div>
 <div id="panel">
   <div class="hd"><h2>Desenhe o seu trajeto</h2><button id="toggle" type="button" aria-label="Recolher ou expandir painel">▾</button></div>
   <p>Cada linha reta liga a moradia de um estudante à Escola de Arquitetura e Urbanismo.</p>
@@ -65,7 +65,7 @@ html,body{height:100%}body{display:flex;flex-direction:column;height:100vh;heigh
   <div id="msg"></div>
 </div>
 <div class="stat"><b id="n">0</b> trajetos</div></div>
-<footer class="aviso">Este site não pretende fazer um levantamento definitivo, e sim chamar atenção para a exaustão dos estudantes de arquitetura e urbanismo. Entendemos que os dados aqui coletados podem não ser exatamente um retrato fiel da realidade.</footer>
+<footer class="aviso">Este site não pretende fazer um levantamento definitivo, e sim chamar atenção para a exaustão dos estudantes de arquitetura e urbanismo. Entendemos que os dados aqui coletados podem não ser exatamente um retrato fiel da realidade.</footer></div>
 <footer class="logos"><img src="logo.png" alt="40 horas sem dormir"><img src="eauemmovimento-barra.png" alt="EAU em Movimento"></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="config.js"></script><script src="db.js"></script><script src="model.js"></script><script src="app.js"></script>
