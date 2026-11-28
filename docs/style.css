@@ -15,7 +15,7 @@ nav small{font-size:16px;color:var(--mute);white-space:nowrap}
 @media(max-width:400px){nav{gap:10px;padding-left:10px;padding-right:10px}nav a.brand b{font-size:22px}nav a.brand span{font-size:8.5px;letter-spacing:.1em}nav>a:not(.brand){font-size:10.5px}}
 /* rodapé com os dois logos */
 footer.logos{flex:none;display:flex;justify-content:center;align-items:center;gap:56px;padding:56px 16px;border-top:1px solid #e2e4e8;background:#fff}
-footer.logos img{height:104px;width:auto}
+footer.logos img{height:104px;width:auto;display:block}footer.logos a{display:block}
 @media(max-width:480px){footer.logos{gap:28px;padding:36px 10px}footer.logos img{height:76px}}
 /* o rodapé só aparece ao rolar até o fim: o conteúdo ocupa pelo menos uma tela inteira abaixo da barra */
 :root{--navh:76px}@media(max-width:720px){:root{--navh:64px}}

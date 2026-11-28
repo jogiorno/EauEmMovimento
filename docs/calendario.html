@@ -26,7 +26,7 @@ a.l{color:var(--acc);font-weight:600}
 .side .lk{background:none;border:0;padding:6px;text-align:left;font:13px 'Geist Mono',monospace;color:var(--mute);cursor:pointer;text-decoration:underline}
 /* calendário */
 .cal{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 18px 18px 0}
-.gtb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.gtb h1{margin:0 0 0 8px;font-size:20px;font-weight:600}.gtb .btn{padding:6px 12px;font-size:12px}.gtb .sp{flex:1}
+.gtb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.gtb h1{margin:0 0 0 8px;font-size:20px;font-weight:600}.gtb .btn{display:inline-flex;align-items:center;height:32px;padding:0 12px;font-size:12px;line-height:1}.gtb .ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;font-size:20px;line-height:1}.gtb h1{line-height:32px}.gtb .mb{display:none}.dn{white-space:nowrap}.gtb .sp{flex:1}
 .ic{width:34px;height:34px;border:0;border-radius:50%;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--fg)}.ic:hover{background:#eceff1}.ic:disabled{opacity:.3;cursor:default}
 .vw{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}.vw button{font:13px 'Geist Mono',monospace;padding:8px 14px;border:0;background:#fff;cursor:pointer;color:var(--fg)}.vw button.on{background:#eceff1;font-weight:600}
 .nt{border-left:3px solid var(--acc);background:#fafafb;padding:8px 14px;margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--fg)}
@@ -69,11 +69,11 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
 .mb,.bk{display:none}.dp{display:none}
 @media(max-width:900px){
  .app{flex-direction:column}
- .mb{display:inline-flex;align-items:center;justify-content:center;padding:0}
+ .mb{display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:18px!important}
  .side{position:fixed;left:0;top:0;bottom:0;width:290px;max-width:85vw;z-index:60;background:#fff;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .2s;overflow:auto;padding:18px 14px 24px}
  .side.open{transform:none}.bk.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:55}
  .cal{padding:6px 8px 20px}
- .gtb{gap:2px;margin-bottom:6px}.gtb h1{font-size:16px;margin:0 0 0 2px}.gtb .btn{padding:4px 9px;font-size:11px;border-radius:5px}.ic{width:30px;height:30px}.fimr{display:none}
+ .gtb{gap:2px;margin-bottom:6px}.gtb h1{font-size:16px;margin:0 0 0 2px}.gtb .btn{height:28px;padding:0 9px;font-size:11px;border-radius:5px}.gtb .ic{width:28px;height:28px}.gtb h1{line-height:28px}.gtb .mb{display:inline-flex}.fimr{display:none}
  .mg{flex:none;grid-auto-rows:minmax(76px,auto);border-radius:0}#gv{flex:none}
  .dc{padding:2px 1px;cursor:pointer}.wd{font-size:10px}.dn{min-width:22px;height:22px;line-height:22px;font-size:12px}.dc.sel .dn:not(.hj){background:var(--fg);color:#fff}
  .cs{gap:1px}.chip,.mais{pointer-events:none;font-size:9px;line-height:13px;padding:0 3px;border-radius:3px}.chip.t{background:var(--c);color:#fff;padding-left:3px}.chip.t:before{display:none}.chip .ch{display:none}
@@ -118,7 +118,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
 </div>
 <div class="bk" id="bk"></div>
 <dialog id="dlg"></dialog>
-<footer class="logos"><img src="logo.png" alt="40 horas sem dormir"><img src="eauemmovimento-barra.png" alt="EAU em Movimento"></footer>
+<footer class="logos"><img src="logo.png" alt="40 horas sem dormir"><a href="concurso.html" aria-label="Concurso para um novo logo da EAU"><img src="eauemmovimento-barra.png" alt="EAU em Movimento"></a></footer>
 <script src="config.js"></script>
 <script>
 (() => {
