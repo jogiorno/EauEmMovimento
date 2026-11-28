@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
+html{scroll-behavior:smooth}
 .vp{height:calc(100vh - var(--navh));height:calc(100dvh - var(--navh));display:flex;flex-direction:column}
 #wrap{flex:1;position:relative;min-height:0}#map{position:absolute;inset:0;background:#0b0d11}
 #panel{position:absolute;z-index:1000;top:20px;left:20px;width:360px;max-width:calc(100% - 40px);max-height:calc(100% - 40px);overflow:auto;
@@ -63,9 +64,10 @@
     <button class="pri" style="width:100%;margin-top:18px" id="send">Enviar trajeto</button>
   </form>
   <div id="msg"></div>
+  <p style="margin:12px 0 0;font-size:12px"><a href="#rodape" style="color:var(--mute)">Aviso e créditos ↓</a></p>
 </div>
 <div class="stat"><b id="n">0</b> trajetos</div></div>
-<footer class="aviso">Este site não pretende fazer um levantamento definitivo, e sim chamar atenção para a exaustão dos estudantes de arquitetura e urbanismo. Entendemos que os dados aqui coletados podem não ser exatamente um retrato fiel da realidade.</footer></div>
+</div><footer class="aviso" id="rodape">Este site não pretende fazer um levantamento definitivo, e sim chamar atenção para a exaustão dos estudantes de arquitetura e urbanismo. Entendemos que os dados aqui coletados podem não ser exatamente um retrato fiel da realidade.</footer>
 <footer class="logos"><img src="logo.png" alt="40 horas sem dormir"><img src="eauemmovimento-barra.png" alt="EAU em Movimento"></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="config.js"></script><script src="db.js"></script><script src="model.js"></script><script src="app.js"></script>
