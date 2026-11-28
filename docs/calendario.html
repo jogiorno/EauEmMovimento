@@ -178,7 +178,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
 
   let EV = [], aberto = null;
   const hojeD = meia(new Date());
-  const MIN = new Date(2026, 10, 1), MAX = new Date(2027, 11, 1);   // navegação: nov/2026 a dez/2027
+  const MIN = new Date(2026, 10, 1), MAX = new Date(2027, 6, 1);   // navegação: nov/2026 a jul/2027
   const noIntervalo = d => new Date(Math.min(Math.max(new Date(d.getFullYear(), d.getMonth(), 1), MIN), MAX));
   let cur = noIntervalo(hojeD);
   const MOB = () => matchMedia('(max-width:900px)').matches;
@@ -213,7 +213,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
   dlg.addEventListener('close', () => { aberto = null; });
 
   const emailHtml = mail ? '<a class="l" href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>' : 'O e-mail de contato será divulgado em breve.';
-  const abrirProp = () => abrir('<h3>Como propor</h3><p>Encaminhe um e-mail com suas propostas, críticas, dúvidas e outros tipos de comunicação para:</p><p><strong>' + emailHtml + '</strong></p>');
+  const abrirProp = () => abrir('<h3>Como propor</h3><p>Encaminhe um e-mail com suas propostas, sugestões de data, críticas, dúvidas e outros tipos de comunicação para:</p><p><strong>' + emailHtml + '</strong></p><p>Nós compilaremos todas as mensagens e compartilharemos em futuras assembleias estudantis para que sejam discutidas e votadas.</p>');
   const abrirAss = () => abrir('<h3>Assinar o calendário</h3>' +
     '<p>Assine uma vez e as datas aparecem, e se atualizam, no calendário do seu celular ou computador. Quando uma reunião é remarcada, o evento muda no seu aplicativo em vez de duplicar. O Google Calendar costuma atualizar agendas externas a cada <strong>12 a 24 horas</strong>; mudanças de sala em cima da hora continuam sendo avisadas também nos canais rápidos. Feriados não vão no feed.</p>' +
     '<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(WEBCAL) + '">Google Calendar</a><a class="btn o" href="' + esc(WEBCAL) + '">Apple / Outlook / celular</a><button class="btn o" type="button" id="cp">Copiar link do feed</button></div><div class="aviso" id="cpm" role="status"></div>',
@@ -247,7 +247,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
       h += '<button type="button" data-d="' + k + '" class="' + (d.getMonth() !== m ? 'fo ' : '') + (+d === +hojeD ? 'hj ' : '') + (pd[k] ? 'ev' : '') + '">' + d.getDate() + '</button>'; }
     $('mini').innerHTML = h + '</div>';
     $('mini').querySelectorAll('[data-n]').forEach(b => b.onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + (+b.dataset.n), 1); selPadrao(); render(); });
-    $('mini').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const d = new Date(b.dataset.d + 'T00:00:00'); if (d >= MIN && d < new Date(2028, 0, 1)) { cur = new Date(d.getFullYear(), d.getMonth(), 1); sel = b.dataset.d; render(); fechaMenu(); if (!MOB() && pd[b.dataset.d]) abrirDia(b.dataset.d); } });
+    $('mini').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const d = new Date(b.dataset.d + 'T00:00:00'); if (d >= MIN && d < new Date(2027, 7, 1)) { cur = new Date(d.getFullYear(), d.getMonth(), 1); sel = b.dataset.d; render(); fechaMenu(); if (!MOB() && pd[b.dataset.d]) abrirDia(b.dataset.d); } });
   };
   const painel = () => {
     const l = (porDia(EV.filter(e => filtros().includes(e.tipo)))[sel] || []).slice().sort((a, b) => SEMST.includes(b.tipo) - SEMST.includes(a.tipo));
@@ -264,7 +264,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
     $('gv').querySelectorAll('[data-ev]').forEach(b => b.onclick = ev => { ev.stopPropagation(); abrirEv(b.dataset.ev); });
     $('gv').querySelectorAll('.mais').forEach(b => b.onclick = ev => { ev.stopPropagation(); abrirDia(b.dataset.d); });
     $('gv').querySelectorAll('.dc').forEach(c => c.onclick = () => {
-      if (MOB()) { const d = new Date(c.dataset.d + 'T00:00:00'); sel = c.dataset.d; if (d.getMonth() !== cur.getMonth() && d >= MIN && d < new Date(2028, 0, 1)) cur = new Date(d.getFullYear(), d.getMonth(), 1); render(); }
+      if (MOB()) { const d = new Date(c.dataset.d + 'T00:00:00'); sel = c.dataset.d; if (d.getMonth() !== cur.getMonth() && d >= MIN && d < new Date(2027, 7, 1)) cur = new Date(d.getFullYear(), d.getMonth(), 1); render(); }
       else if (c.querySelector('.chip')) abrirDia(c.dataset.d); });
     painel();
   };
