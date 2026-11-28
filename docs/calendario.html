@@ -19,12 +19,32 @@ a.l{color:var(--acc);font-weight:600}
 .tl{margin:28px 0 8px}.tl .bar{position:relative;height:30px;border:1px solid var(--line);background:#fafafb;overflow:hidden}
 .tl .ov{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#f1d4d8,#f1d4d8 4px,#f8e8ea 4px,#f8e8ea 8px)}
 .tl .ev{position:absolute;top:6px;bottom:6px;width:3px;background:var(--fg)}.tl .ev.of{background:var(--acc)}
-.tl .hj{position:absolute;top:0;bottom:0;width:2px;background:#1565c0}
+.tl .hj{position:absolute;top:0;bottom:0;width:2px;background:var(--acc)}
 .tl .ms{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
 .tl .cap{font-size:12px;color:var(--mute);margin-top:6px}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
 .fil label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:13px;user-select:none}
-.fil input{accent-color:var(--acc)}
+.fil{margin:12px 0}.fil label:before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c)}.fil input{accent-color:var(--c)}
+.gtb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gtb h3{margin:0 0 0 10px;font-size:22px}.gtb .sp{flex:1}
+.ic{width:34px;height:34px;border:0;border-radius:50%;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--fg)}.ic:hover{background:#eceff1}.ic:disabled{opacity:.3;cursor:default}
+.vw{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}.vw button{font:13px 'Geist Mono',monospace;padding:8px 14px;border:0;background:#fff;cursor:pointer;color:var(--fg)}.vw button.on{background:#eceff1;font-weight:600}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.dw{padding:6px;font-size:11px;text-align:center;color:var(--mute);border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-transform:uppercase}
+.dc{min-height:104px;padding:4px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;cursor:default}
+.dc.fo{background:#fafafb}.dc.fo .dn{color:#aab0b8}.dc.sb{background:repeating-linear-gradient(45deg,#fff,#fff 5px,#faf0e0 5px,#faf0e0 10px)}
+.dn{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:12px;border-radius:12px;padding:0 4px;margin-bottom:2px}.dn.hj{background:var(--acc);color:#fff;font-weight:600}
+.cs{display:flex;flex-direction:column;gap:2px}
+.chip,.mais{display:block;width:100%;text-align:left;font:12px/18px 'Geist Mono',monospace;border:0;border-radius:4px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.chip{background:var(--c);color:#fff}.chip.t{background:none;color:var(--fg);padding-left:14px;position:relative}.chip.t:before{content:"";position:absolute;left:3px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.chip.ov{background:#f3e3c8;color:#6d4300}.chip.p{opacity:.65}.chip:hover{filter:brightness(.92)}.chip.t:hover{background:#eceff1;filter:none}
+.mais{background:none;color:var(--mute);font-weight:600}.mais:hover{background:#eceff1}
+.ag{border-top:1px solid var(--line)}.ad{padding:14px 4px 6px;font-weight:600;text-transform:capitalize}
+.ar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 12px;border:0;border-left:4px solid var(--c);background:#fff;margin:2px 0;cursor:pointer;font:14px 'Geist Mono',monospace;color:var(--fg)}.ar:hover{background:#f4f5f7}.ar.p{opacity:.65}.ar .ah{min-width:70px;color:var(--mute);font-size:12px}.ar b{flex:1}
+dialog{border:0;border-radius:12px;padding:24px;width:min(460px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.28);font:14px/1.7 'Geist Mono',monospace;color:var(--fg)}dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h3{margin:8px 28px 10px 0;font-size:20px;text-transform:none}dialog .cb{width:14px;height:14px;border-radius:3px}
+dialog .x{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:22px;cursor:pointer}dialog .x:hover{background:#eceff1}
+dialog .li{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border:0;border-left:4px solid var(--c);background:#f4f5f7;cursor:pointer;font:14px 'Geist Mono',monospace;color:var(--fg)}
+@media(max-width:720px){.dc{min-height:64px;padding:2px}.chip{font-size:0;display:inline-block;width:8px;height:8px;padding:0;border-radius:50%;margin:1px}.chip.t:before{display:none}.chip.t{background:var(--c)}.cs{flex-direction:row;flex-wrap:wrap}.mais{width:auto;font-size:10px}.dn{font-size:11px}.ar{flex-wrap:wrap}}
 /* cards */
 .card{border:1px solid var(--line);padding:18px 20px;margin:14px 0;background:#fff}
 .card h3{margin:6px 0 4px;font-size:18px}
@@ -63,13 +83,22 @@ a.l{color:var(--acc);font-weight:600}
     <a class="btn o" href="#propor">Propor atividade ou pauta</a>
   </div>
 
-  <h2>Próximos eventos</h2>
-  <div class="fil" id="fil">
-    <label><input type="checkbox" value="oficial" checked> Instâncias oficiais</label>
-    <label><input type="checkbox" value="mobilizacao" checked> Mobilização estudantil</label>
-    <label><input type="checkbox" value="sobrecarga" checked> Sobrecarga acadêmica</label>
+  <h2>Calendário</h2>
+  <div class="gc">
+    <div class="gtb">
+      <button class="btn o" type="button" id="hoje">Hoje</button>
+      <button class="ic" type="button" id="ant" aria-label="Mês anterior">&#8249;</button><button class="ic" type="button" id="prox" aria-label="Próximo mês">&#8250;</button>
+      <h3 id="mes"></h3><span class="sp"></span>
+      <div class="vw" id="vw"><button type="button" data-v="mes" class="on">Mês</button><button type="button" data-v="agenda">Agenda</button></div>
+    </div>
+    <div class="fil" id="fil">
+      <label style="--c:#d6001c"><input type="checkbox" value="oficial" checked> Instâncias oficiais</label>
+      <label style="--c:#1565c0"><input type="checkbox" value="mobilizacao" checked> Mobilização estudantil</label>
+      <label style="--c:#b26a00"><input type="checkbox" value="sobrecarga" checked> Sobrecarga acadêmica</label>
+    </div>
+    <div id="gv"></div>
   </div>
-  <div id="fut"></div>
+  <dialog id="dlg"></dialog>
 
   <h2>Memória: o que já aconteceu</h2>
   <p>Cada evento realizado vira arquivo público, com a ata oficial e a relatoria estudantil lado a lado.</p>
@@ -90,7 +119,7 @@ a.l{color:var(--acc);font-weight:600}
   <p class="mail" id="mail"></p>
 
   <h2>Quem mantém este calendário</h2>
-  <p>A manutenção técnica e editorial é do coletivo que administra o site, em nome da assembleia. Todo o histórico de alterações das datas fica aberto no <a class="l" href="https://github.com/jogiorno/DeslocaEau/commits/main/docs/eventos.json" target="_blank" rel="noopener">repositório do projeto</a>, e cada evento realizado é atualizado, com a relatoria anexada, em até 72 horas.</p>
+  <p>A manutenção técnica e editorial é do coletivo que administra o site, em nome da assembleia. Todo o histórico de alterações das datas fica aberto no <a class="l" href="https://github.com/jogiorno/EauEmMovimento/commits/main/docs/eventos.json" target="_blank" rel="noopener">repositório do projeto</a>, e cada evento realizado é atualizado, com a relatoria anexada, em até 72 horas.</p>
   <div class="row"><a class="btn o" href="dashboard.html#mudar">← Voltar para os dados</a></div>
 </main>
 <script src="config.js"></script>
@@ -149,23 +178,75 @@ a.l{color:var(--acc);font-weight:600}
       .then(render, () => { alert('Não foi possível registrar agora. Tente novamente mais tarde.'); });
   };
 
-  let EV = [], PRAZO;
-  const card = e => {
-    const past = e.status === 'realizado', mem = e.links_memoria || [];
-    const topo = '<div class="bd"><span class="b">' + esc(NOMES[e.camada]) + '</span><span class="b">' + esc(ACESSO[e.acesso] || '') + '</span><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span></div>';
-    const corpo = '<div class="dt">' + esc(fmt(e)) + (e.local ? ' · ' + esc(e.local) : '') + '</div>' +
-      ((e.pauta || []).length ? '<ul>' + e.pauta.slice(0, 3).map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '');
-    if (past) return '<details class="card pas"><summary><h3>' + esc(e.titulo) + '</h3></summary>' + topo + corpo +
-      (mem.length ? '<ul>' + mem.map(m => '<li><a class="l" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.rotulo) + '</a></li>').join('') + '</ul>' : '<div class="aviso">Ata oficial e relatoria estudantil serão anexadas aqui em até 72 horas.</div>') + '</details>';
-    return '<div class="card">' + topo + '<h3>' + esc(e.titulo) + '</h3>' + corpo + (e.camada === 'sobrecarga' ? '' : termo(e)) + '</div>';
+  let EV = [], PRAZO, vista = 'mes', aberto = null;
+  const COR = { oficial: '#d6001c', mobilizacao: '#1565c0', sobrecarga: '#b26a00' };
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const pad = n => String(n).padStart(2, '0'), key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const meia = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const hojeD = meia(new Date());
+  const MIN = new Date(2026, 10, 1), MAX = new Date(2027, 6, 1);   // navegação: nov/2026 a jul/2027
+  let cur = new Date(Math.min(Math.max(new Date(hojeD.getFullYear(), hojeD.getMonth(), 1), MIN), MAX));
+  const filtros = () => [...document.querySelectorAll('#fil input:checked')].map(i => i.value);
+  const dias = e => { const a = meia(D(e.inicio)); let b = e.fim ? meia(D(e.fim)) : a; if (b < a) b = a; const r = []; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) r.push(key(d)); return r; };
+  const porDia = lista => { const m = {}; lista.forEach(e => dias(e).forEach(k => (m[k] = m[k] || []).push(e))); return m; };
+  const horaDe = e => e.inicio.length > 10 ? D(e.inicio).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+  const badges = e => '<div class="bd"><span class="b" style="border-color:' + COR[e.camada] + ';color:' + COR[e.camada] + '">' + esc(NOMES[e.camada]) + '</span><span class="b">' + esc(ACESSO[e.acesso] || '') + '</span><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span></div>';
+  const memoria = e => { const mem = e.links_memoria || [];
+    return e.status !== 'realizado' ? '' : mem.length ? '<ul>' + mem.map(m => '<li><a class="l" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.rotulo) + '</a></li>').join('') + '</ul>' : '<div class="aviso">Ata oficial e relatoria estudantil serão anexadas aqui em até 72 horas.</div>'; };
+  const detalhe = e => badges(e) + '<div class="dt">' + esc(fmt(e)) + (e.local ? ' · ' + esc(e.local) : '') + '</div>' +
+    ((e.pauta || []).length ? '<ul>' + e.pauta.slice(0, 3).map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + memoria(e) +
+    (e.camada === 'sobrecarga' || e.status === 'realizado' ? '' : termo(e));
+
+  // janela de detalhe (estilo Google Agenda)
+  const dlg = $('dlg');
+  const abrir = (html, id) => { aberto = id || null; dlg.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button>' + html;
+    dlg.querySelector('.x').onclick = () => dlg.close();
+    dlg.querySelectorAll('.term button').forEach(b => b.onclick = () => votar(b.closest('.term').dataset.id, b.dataset.o));
+    dlg.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => abrirEv(b.dataset.ev));
+    if (!dlg.open) dlg.showModal(); };
+  const abrirEv = id => { const e = EV.find(x => x.id === id); if (e) abrir('<div class="cb" style="background:' + COR[e.camada] + '"></div><h3>' + esc(e.titulo) + '</h3>' + detalhe(e), id); };
+  const abrirDia = k => { const l = (porDia(EV.filter(e => filtros().includes(e.camada)))[k] || []);
+    const d = new Date(k + 'T00:00:00'); abrir('<h3>' + esc(d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })) + '</h3>' + l.map(e => '<button type="button" class="li" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.camada] + '">' + esc(horaDe(e) + ' ' + e.titulo) + '</button>').join('')); };
+  dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { aberto = null; });
+
+  const chip = e => '<button type="button" class="chip' + (e.inicio.length > 10 ? ' t' : '') + (e.status === 'realizado' ? ' p' : '') + (e.camada === 'sobrecarga' ? ' ov' : '') + '" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.camada] + '" title="' + esc(e.titulo) + '">' + esc((horaDe(e) ? horaDe(e) + ' ' : '') + e.titulo) + '</button>';
+  const mes = () => {
+    const y = cur.getFullYear(), m = cur.getMonth(), vis = EV.filter(e => filtros().includes(e.camada)), pd = porDia(vis);
+    const ini = new Date(y, m, 1 - new Date(y, m, 1).getDay()), semanas = Math.ceil((new Date(y, m, 1).getDay() + new Date(y, m + 1, 0).getDate()) / 7);
+    let h = '<div class="mg">' + ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'].map(d => '<div class="dw">' + d + '</div>').join('');
+    for (let i = 0; i < semanas * 7; i++) {
+      const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), k = key(d), l = pd[k] || [], fora = d.getMonth() !== m, sob = l.some(e => e.camada === 'sobrecarga');
+      h += '<div class="dc' + (fora ? ' fo' : '') + (sob ? ' sb' : '') + '" data-d="' + k + '"><span class="dn' + (+d === +hojeD ? ' hj' : '') + '">' + (d.getDate() === 1 ? d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3) : d.getDate()) + '</span>' +
+        '<div class="cs">' + l.slice(0, 3).map(chip).join('') + (l.length > 3 ? '<button type="button" class="mais" data-d="' + k + '">+' + (l.length - 3) + ' mais</button>' : '') + '</div></div>';
+    }
+    h += '</div>';
+    if (!vis.some(e => dias(e).some(k => k.slice(0, 7) === y + '-' + pad(m + 1)))) h += '<div class="vazio" style="margin-top:12px">Nenhum evento publicado em ' + MESES[m] + ' ainda. As datas aparecem aqui assim que forem deliberadas em assembleia ou divulgadas pelas instâncias oficiais.</div>';
+    return h;
+  };
+  const agenda = () => {
+    const vis = EV.filter(e => filtros().includes(e.camada)).sort((a, b) => D(a.inicio) - D(b.inicio));
+    if (!vis.length) return '<div class="vazio">Nenhum evento publicado ainda. As datas aparecem aqui assim que forem deliberadas em assembleia ou divulgadas pelas instâncias oficiais.</div>';
+    let ult = '', h = '<div class="ag">';
+    vis.forEach(e => { const d = D(e.inicio), t = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      if (t !== ult) { h += '<div class="ad">' + esc(t) + '</div>'; ult = t; }
+      h += '<button type="button" class="ar' + (e.status === 'realizado' ? ' p' : '') + '" data-ev="' + esc(e.id) + '" style="--c:' + COR[e.camada] + '"><span class="ah">' + esc(horaDe(e) || 'dia todo') + '</span><b>' + esc(e.titulo) + '</b><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span></button>'; });
+    return h + '</div>';
+  };
+  const grade = () => {
+    $('mes').textContent = vista === 'mes' ? MESES[cur.getMonth()][0].toUpperCase() + MESES[cur.getMonth()].slice(1) + ' de ' + cur.getFullYear() : 'Agenda';
+    $('ant').disabled = cur <= MIN; $('prox').disabled = cur >= MAX;
+    $('ant').style.visibility = $('prox').style.visibility = vista === 'mes' ? '' : 'hidden';
+    $('gv').innerHTML = vista === 'mes' ? mes() : agenda();
+    $('gv').querySelectorAll('[data-ev]').forEach(b => b.onclick = ev => { ev.stopPropagation(); abrirEv(b.dataset.ev); });
+    $('gv').querySelectorAll('.mais').forEach(b => b.onclick = ev => { ev.stopPropagation(); abrirDia(b.dataset.d); });
+    $('gv').querySelectorAll('.dc').forEach(c => c.onclick = () => { if (c.querySelector('.chip')) abrirDia(c.dataset.d); });
   };
   const render = () => {
-    const on = [...document.querySelectorAll('#fil input:checked')].map(i => i.value);
-    const ord = (a, b) => D(a.inicio) - D(b.inicio), vis = EV.filter(e => on.includes(e.camada));
-    const fut = vis.filter(e => e.status !== 'realizado').sort(ord), pas = vis.filter(e => e.status === 'realizado').sort((a, b) => ord(b, a));
-    $('fut').innerHTML = fut.length ? fut.map(card).join('') : '<div class="vazio">Nenhum evento futuro publicado ainda. As datas aparecem aqui assim que forem deliberadas em assembleia ou divulgadas pelas instâncias oficiais.</div>';
-    $('pas').innerHTML = pas.length ? pas.map(card).join('') : '<div class="vazio">Nada por aqui ainda.</div>';
-    document.querySelectorAll('.term button').forEach(b => b.onclick = () => votar(b.closest('.term').dataset.id, b.dataset.o));
+    grade();
+    const pas = EV.filter(e => e.status === 'realizado' && filtros().includes(e.camada)).sort((a, b) => D(b.inicio) - D(a.inicio));
+    $('pas').innerHTML = pas.length ? pas.map(e => '<details class="card pas"><summary><h3>' + esc(e.titulo) + '</h3></summary>' + detalhe(e) + '</details>').join('') : '<div class="vazio">Nada por aqui ainda.</div>';
+    if (aberto && dlg.open) abrirEv(aberto);
     faixa();
   };
   const faixa = () => {
@@ -175,12 +256,17 @@ a.l{color:var(--acc);font-weight:600}
     EV.filter(e => e.camada !== 'sobrecarga').forEach(e => { h += '<i class="ev' + (e.camada === 'oficial' ? ' of' : '') + '" style="left:' + p(D(e.inicio)) + '%" title="' + esc(e.titulo) + '"></i>'; });
     const hoje = new Date(); if (hoje >= i0 && hoje <= f0) h += '<i class="hj" style="left:' + p(hoje) + '%" title="Hoje"></i>';
     const falta = Math.max(0, Math.ceil((f0 - hoje) / 864e5));
-    $('tl').innerHTML = '<div class="bar">' + h + '</div><div class="ms"><span>nov/2026</span><span>mar/2027</span><span>jul/2027</span></div><div class="cap">Linha azul: hoje' + (falta ? ' · faltam ' + falta + ' dias para o prazo da reforma' : '') + ' · faixas listradas: sobrecarga acadêmica · traços: eventos</div>';
+    $('tl').innerHTML = '<div class="bar">' + h + '</div><div class="ms"><span>nov/2026</span><span>mar/2027</span><span>jul/2027</span></div><div class="cap">Linha vermelha: hoje' + (falta ? ' · faltam ' + falta + ' dias para o prazo da reforma' : '') + ' · faixas listradas: sobrecarga acadêmica · traços: eventos</div>';
   };
 
-  document.getElementById('fil').addEventListener('change', render);
+  $('fil').addEventListener('change', render);
+  $('hoje').onclick = () => { cur = new Date(Math.min(Math.max(new Date(hojeD.getFullYear(), hojeD.getMonth(), 1), MIN), MAX)); vista = 'mes'; sincVista(); render(); };
+  $('ant').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); grade(); };
+  $('prox').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); grade(); };
+  const sincVista = () => document.querySelectorAll('#vw button').forEach(b => b.classList.toggle('on', b.dataset.v === vista));
+  document.querySelectorAll('#vw button').forEach(b => b.onclick = () => { vista = b.dataset.v; sincVista(); grade(); });
   fetch('eventos.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { EV = j.eventos || []; PRAZO = j.prazo_reforma || '2027-07-31'; return carregar(); }).then(render)
-    .catch(() => { $('fut').innerHTML = '<div class="vazio">Não foi possível carregar o calendário agora.</div>'; });
+    .catch(() => { $('gv').innerHTML = '<div class="vazio">Não foi possível carregar o calendário agora.</div>'; });
 })();
 </script>
 </body></html>
