@@ -100,17 +100,17 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
       sx.globalAlpha = l.a; sx.drawImage(LT, x, 0, w, sh, x, 0, w, sh);
     }
     // Círculo de brilho: cresce e encolhe com a expansão das fagulhas (raio ~ intensidade); gradiente vermelho no centro que se esvai em preto nas bordas;
-    // só atinge as letras (recortado pelo formato delas) e sua opacidade oscila entre 0 e 25%.
+    // só atinge as letras (recortado pelo formato delas) e sua opacidade oscila entre 0 e 33%; as bordas se dissolvem (alfa do gradiente cai a zero)..
     if (ge > 0.01) {
       if (GT.width !== sw || GT.height !== sh) { GT.width = sw; GT.height = sh; }
       const g = GT.getContext('2d'), R = Math.max(1, 2500 * scl * (0.3 + 0.7 * ge)), gr = g.createRadialGradient(ox, oy, 0, ox, oy, R);
-      gr.addColorStop(0, 'rgb(255,32,20)'); gr.addColorStop(0.45, 'rgb(150,8,8)'); gr.addColorStop(1, 'rgb(0,0,0)');
+      gr.addColorStop(0, 'rgba(255,32,20,1)'); gr.addColorStop(0.4, 'rgba(150,8,8,1)'); gr.addColorStop(0.7, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.88, 'rgba(0,0,0,0.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
       g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, sw, sh); g.fillStyle = gr; g.beginPath(); g.arc(ox, oy, R, 0, 7); g.fill();
       g.globalCompositeOperation = 'destination-in'; g.drawImage(LT, 0, 0);
       for (const l of LET) {
         const x = Math.max(0, ox - 682.7 * k + l.x0 * k), w = Math.min(sw, ox - 682.7 * k + l.x1 * k) - x;
         if (w <= 0 || l.a < 0.01) continue;
-        sx.globalAlpha = 0.25 * ge * Math.min(1, l.a / l.hi); sx.drawImage(GT, x, 0, w, sh, x, 0, w, sh);
+        sx.globalAlpha = 0.33 * ge * Math.min(1, l.a / l.hi); sx.drawImage(GT, x, 0, w, sh, x, 0, w, sh);
       }
     }
     sx.globalAlpha = 1;
