@@ -6,7 +6,9 @@
 <style>
 html,body{min-height:100%}body{display:flex;flex-direction:column;min-height:100vh}
 main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:48px 24px 80px}
-.logo{position:relative;margin:0 auto 88px;width:min(380px,80%)}.logo img,.logo canvas{display:block;width:100%;height:auto}.logo canvas{position:absolute;inset:0;height:100%}.logo.click{cursor:pointer;-webkit-tap-highlight-color:transparent}.logo.click:focus-visible{outline:2px solid var(--acc);outline-offset:8px}
+.logo{position:relative;margin:0 auto 88px;width:min(380px,80%)}.logo img,.logo canvas{display:block;width:100%;height:auto}.logo canvas{position:absolute;inset:0;height:100%}#lg{clip-path:inset(57.75% 0 0 0)}#lg2{position:absolute;inset:0;clip-path:inset(0 0 42.25% 0);transition:opacity .05s linear}
+.spark{cursor:pointer;-webkit-tap-highlight-color:transparent}.spark:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
+.logo.click{cursor:pointer;-webkit-tap-highlight-color:transparent}.logo.click:focus-visible{outline:2px solid var(--acc);outline-offset:8px}
 h1{margin:0 0 28px;font-size:34px;line-height:1.2;text-align:left}
 main p{color:var(--mute);font-size:15px;line-height:1.9;margin:0 0 20px}
 main p strong{color:var(--fg)}
@@ -24,7 +26,7 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
 </style></head><body>
 <nav><a class="brand" href="index.html" aria-label="EAU em Movimento"><svg class="eau" viewBox="0 -10 1400 570" role="img" aria-label="Eau" focusable="false"><defs><clipPath id="eZ1"><rect x="-200" y="-200" width="1213" height="1000"/></clipPath><clipPath id="eZ2"><rect x="1013" y="-200" width="1200" height="1000"/></clipPath></defs><g fill="currentColor"><text x="22.4" y="560" class="eE">E</text><text x="560.6" y="560" class="eA">a</text><text x="1026.4" y="560" class="eA">u</text></g><g clip-path="url(#eZ1)"><g class="eL" stroke-width="24" stroke="#e8112d" stroke-linecap="butt" opacity=".92"><line x1="450.1" y1="559.2" x2="714.3" y2="368.6" style="--w:4.9"/><line x1="450.1" y1="559.2" x2="1583.2" y2="310.1" style="--w:5.5"/></g><g fill="currentColor"><text x="560.6" y="560" class="eA">a</text></g><g class="eL" stroke-width="24" stroke="#e8112d" stroke-linecap="butt" opacity=".92"><line x1="450.1" y1="559.2" x2="1082.3" y2="298.6" style="--w:6.9"/></g></g><g clip-path="url(#eZ2)"><g class="eL" stroke-width="24" stroke="#e8112d" stroke-linecap="butt" opacity=".92"><line x1="450.1" y1="559.2" x2="1082.3" y2="298.6" style="--w:6.9"/></g><g fill="currentColor"><text x="1026.4" y="560" class="eA">u</text></g><g class="eL" stroke-width="24" stroke="#e8112d" stroke-linecap="butt" opacity=".92"><line x1="450.1" y1="559.2" x2="714.3" y2="368.6" style="--w:4.9"/><line x1="450.1" y1="559.2" x2="1583.2" y2="310.1" style="--w:5.5"/></g></g><g class="eL" stroke-width="24" stroke="#e8112d" stroke-linecap="butt" opacity=".92"><line x1="450.1" y1="559.2" x2="14.9" y2="531.8" style="--w:5.7"/><line x1="450.1" y1="559.2" x2="283.8" y2="514.0" style="--w:3.3"/><line x1="450.1" y1="559.2" x2="211.2" y2="442.7" style="--w:4.4"/><line x1="450.1" y1="559.2" x2="185.7" y2="387.5" style="--w:4.7"/><line x1="450.1" y1="559.2" x2="563.5" y2="201.7" style="--w:5.0"/><line x1="450.1" y1="559.2" x2="490.1" y2="477.1" style="--w:1.9"/><line x1="450.1" y1="559.2" x2="492.4" y2="478.3" style="--w:2.3"/><line x1="450.1" y1="559.2" x2="523.3" y2="442.1" style="--w:3.4"/><line x1="450.1" y1="559.2" x2="528.9" y2="456.2" style="--w:3.3"/><line x1="450.1" y1="559.2" x2="506.5" y2="495.2" style="--w:2.1"/><line x1="450.1" y1="559.2" x2="552.7" y2="492.1" style="--w:3.0"/><line x1="450.1" y1="559.2" x2="1450.5" y2="513.8" style="--w:9.0"/><line x1="450.1" y1="559.2" x2="842.1" y2="568.8" style="--w:5.1"/><line x1="450.1" y1="559.2" x2="1065.0" y2="606.5" style="--w:5.3"/><line x1="450.1" y1="559.2" x2="612.8" y2="593.8" style="--w:3.2"/><line x1="450.1" y1="559.2" x2="636.5" y2="619.1" style="--w:4.3"/><line x1="450.1" y1="559.2" x2="551.8" y2="634.2" style="--w:2.6"/><line x1="450.1" y1="559.2" x2="377.9" y2="627.0" style="--w:2.1"/><line x1="450.1" y1="559.2" x2="302.0" y2="598.9" style="--w:2.5"/><line x1="450.1" y1="559.2" x2="326.2" y2="586.0" style="--w:2.7"/><line x1="450.1" y1="559.2" x2="277.7" y2="579.1" style="--w:3.7"/><line x1="450.1" y1="559.2" x2="394.4" y2="559.4" style="--w:1.6"/></g></svg><span>em movimento</span></a><a href="index.html">Mapa</a><a href="dashboard.html">Dados</a><a href="calendario.html">Calendário</a><a href="meu-trajeto.html">Meu trajeto</a><span class="sp"></span><small>Arquitetura e Urbanismo · UFF Praia Vermelha</small></nav>
 <main>
-  <div class="logo"><img id="lg" src="logo-eau-texto.png" alt="Logo EAU – Escola de Arquitetura e Urbanismo, com as linhas dos trajetos dos estudantes sobre as letras"><canvas id="lc" width="400" height="400" aria-hidden="true"></canvas></div>
+  <div class="logo"><img id="lg" src="logo-eau-texto.png" alt="Logo EAU – Escola de Arquitetura e Urbanismo, com as linhas dos trajetos dos estudantes sobre as letras"><img id="lg2" src="logo-eau-texto.png" alt="" aria-hidden="true"><canvas id="lc" width="400" height="400" aria-hidden="true"></canvas></div>
   <h1>Um novo logo para a EAU, desenhado por quem a atravessa</h1>
   <p>Há anos, os estudantes desenham a EAU com o próprio corpo. Cada trajeto de casa até a escola, repetido dia após dia, na ida e na volta, deixa uma linha no território. Somadas, essas linhas formam um desenho: um <strong>centro de projeção</strong> que parte da Rua Passo da Pátria e se abre para além da Região Metropolitana do Rio de Janeiro.</p>
   <p>Ninguém deliberadamente pousou o lápis no papel e fez esse desenho, mas ele existe. Ele mostra <strong>quem é a escola de verdade</strong>: de onde vêm as pessoas que a fazem acontecer.</p>
@@ -40,7 +42,7 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
   <p>Uma escola de arquitetura e urbanismo também se representa pelo território que ela mobiliza. Um logo nascido dos trajetos reais dá a ver o que o prédio sozinho não mostra, e transforma uma condição que costuma ser tratada como invisível.</p>
   <p>O logo é <strong>dinâmico</strong>: as linhas que você vê no topo desta página são redesenhadas constantemente pelos usuários desse site, a partir dos trajetos que registram. A cada novo trajeto, uma nova linha se soma ao desenho e o logo muda. Clique nele para ver os trajetos entrando um a um, na ordem em que foram enviados.</p>
   <p>Esta é uma <strong>proposta para ser construída em conjunto</strong>. As regras, o prazo, quem pode participar e como será a escolha devem ser definidos de forma democrática, com a participação dos estudantes. Se você quer ajudar a organizar, comece pelo mapa: cada trajeto registrado fortalece o desenho.</p>
-  </div><div class="spark" aria-hidden="true"><canvas id="sp"></canvas></div></div>
+  </div><div class="spark" role="button" tabindex="0" aria-pressed="false" aria-label="Acender as letras do logo no ritmo das fagulhas" title="Clique: as letras do logo pulsam no ritmo das fagulhas"><canvas id="sp"></canvas></div></div>
   <div class="cta"><a class="btn" href="index.html">Ver o mapa dos trajetos</a></div>
 </main>
 <footer class="logos"><img src="logo.png" alt="40 horas sem dormir"><a href="concurso.html" aria-label="Concurso para um novo logo da EAU"><img src="eauemmovimento-barra.png" alt="EAU em Movimento"></a></footer>
@@ -108,8 +110,13 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
     if (burstLeft > 0) { burstLeft--; env = Math.max(env, 0.55); env = 0.55 + 0.45 * Math.random(); }
     else if (gapLeft > 0) { gapLeft--; env = 0; }
     else { burstLeft = 3 + Math.floor(Math.random() * 5); gapLeft = 3 + Math.floor(Math.random() * 6); }
-    sparkDraw(now);
+    sparkDraw(now); pulse(env);
   };
+  // Clique nas fagulhas: as letras E-a-u do logo pulsam no mesmo ritmo, indo de 50% a 100% de opacidade a cada rajada.
+  const L2 = document.getElementById('lg2'), BOX = SP.parentElement; let lit = false;
+  const pulse = e => { if (lit) L2.style.opacity = (0.5 + 0.5 * Math.min(1, e * 1.1)).toFixed(2); };
+  const toggle = () => { lit = !lit; BOX.setAttribute('aria-pressed', lit); L2.style.opacity = lit ? 0.5 : 1; };
+  BOX.onclick = toggle; BOX.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } };
   requestAnimationFrame(sparkLoop);
   const draw = n => {
     cur = n; cx.clearRect(0, 0, CV.width, CV.height); cx.lineCap = 'butt';
