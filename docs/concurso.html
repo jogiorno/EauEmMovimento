@@ -107,7 +107,7 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
     if (LET.some(l => l.a > 0.01)) letras();
     for (const q of pts) {
       const fresh = q.born && now - q.born < 4000, m = /hsl\((\d+),100%,(\d+)%/.exec(q.c) || [0, 358, 48];
-      if (q.fl === undefined) { q.fl = Math.random(); q.on = true; q.hot = Math.random(); }
+      if (q.fl === undefined) { q.fl = Math.random(); q.on = true; q.hot = Math.random(); q.tk = 0.4 + 1.4 * Math.random() ** 1.5; q.ds = Math.random() < 0.32 ? [(3 + 9 * Math.random()), (3 + 8 * Math.random())] : null; }
       let len, hot;
       if (still) { len = 1; hot = 0; }
       else if (fresh) { len = 0.55 + 0.45 * Math.random(); hot = 0.7 + 0.3 * Math.random(); }
@@ -116,16 +116,16 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
       const ex = q.dx * S * len, ey = q.dy * S * len;
       sx.strokeStyle = `hsl(${(+m[1] + 26 * hot) % 360},100%,${Math.min(62, +m[2] + 10 * hot)}%)`;
       sx.globalAlpha = still ? 0.88 : 0.78 + 0.22 * env;
-      sx.lineWidth = Math.max(1.3 * d, (0.8 + q.w * 0.55) * 1.15 * d * (0.75 + 0.5 * env));
+      sx.lineWidth = Math.max(1 * d, (0.8 + q.w * 0.55) * 1.15 * d * q.tk * (0.75 + 0.5 * env)); sx.setLineDash(q.ds ? q.ds.map(v => v * d * (0.6 + 0.6 * q.tk)) : []);
       sx.beginPath(); sx.moveTo(ox, oy); sx.lineTo(ox + ex * scl, oy + ey * scl); sx.stroke();
     }
-    sx.globalAlpha = 1;
+    sx.setLineDash([]); sx.globalAlpha = 1;
   };
-  // Ritmo mais calmo: ~28 quadros por segundo, rajadas de 5–9 quadros em curva suave e pausas de 6–12; cada rajada sorteia quais traços acendem.
+  // Ritmo mais calmo: ~35 quadros por segundo, rajadas de 5–9 quadros em curva suave e pausas de 6–12; cada rajada sorteia quais traços acendem.
   let burstLen = 0, burstAt = 0;
   const sparkLoop = now => {
     requestAnimationFrame(sparkLoop);
-    if (still || document.hidden || !pts.length || now - sparkTick < 36) return; sparkTick = now;
+    if (still || document.hidden || !pts.length || now - sparkTick < 28) return; sparkTick = now;
     const r = SP.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     if (burstLeft > 0) { burstAt++; burstLeft--; env = 0.4 + 0.6 * Math.sin(Math.PI * (burstAt - 0.5) / burstLen); }
     else if (gapLeft > 0) { gapLeft--; env *= 0.55; if (env < 0.03) env = 0; }
