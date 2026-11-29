@@ -18,8 +18,8 @@ main p strong{color:var(--fg)}
 .rasc{margin:52px 0}.rasc img{display:block;width:100%;height:auto}.rasc figcaption{margin-top:10px;color:var(--mute);font-size:13px;text-align:center}
 .faisca{margin:8px 0 52px}.faisca video{display:block;width:100%;height:auto;background:#000}.faisca figcaption{margin-top:10px;color:var(--mute);font-size:13px;text-align:center}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;width:min(1080px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);margin:8px 0 12px}.duo .txt{min-width:0}
-.spark{position:sticky;top:calc(var(--navh) + 24px)}.spark canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
-@media(max-width:720px){.duo{grid-template-columns:1fr;gap:12px;width:100%;left:0;transform:none}.spark{position:static;order:-1}.spark canvas{aspect-ratio:4/3}}
+.spark{align-self:center}.spark canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+@media(max-width:720px){.duo{grid-template-columns:1fr;gap:12px;width:100%;left:0;transform:none}.spark{order:-1}.spark canvas{aspect-ratio:4/3}}
 footer.logos{background:#fff;border-top-color:#e2e4e8}
 @media(max-width:720px){main{padding:28px 16px 56px}h1{font-size:25px}.logo{margin-bottom:56px}}
 </style></head><body>
@@ -121,11 +121,11 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
     }
     sx.globalAlpha = 1;
   };
-  // Ritmo mais calmo: ~20 quadros por segundo, rajadas de 5–9 quadros em curva suave e pausas de 6–12; cada rajada sorteia quais traços acendem.
+  // Ritmo mais calmo: ~28 quadros por segundo, rajadas de 5–9 quadros em curva suave e pausas de 6–12; cada rajada sorteia quais traços acendem.
   let burstLen = 0, burstAt = 0;
   const sparkLoop = now => {
     requestAnimationFrame(sparkLoop);
-    if (still || document.hidden || !pts.length || now - sparkTick < 50) return; sparkTick = now;
+    if (still || document.hidden || !pts.length || now - sparkTick < 36) return; sparkTick = now;
     const r = SP.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     if (burstLeft > 0) { burstAt++; burstLeft--; env = 0.4 + 0.6 * Math.sin(Math.PI * (burstAt - 0.5) / burstLen); }
     else if (gapLeft > 0) { gapLeft--; env *= 0.55; if (env < 0.03) env = 0; }
