@@ -82,7 +82,7 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
   };
   new ResizeObserver(() => sparkFit(false)).observe(SP);
   // Letras E-a-u dentro da animação: invisíveis até o clique; depois pulsam junto com as rajadas (50% a 100% de opacidade).
-  const BOX = SP.parentElement, LT = document.createElement('canvas'); let lit = false;
+  const BOX = SP.parentElement, LT = document.createElement('canvas'), GT = document.createElement('canvas'); let lit = false, ge = 0;
   // opacidade de cada letra: [mínima (pausa), máxima (pico da rajada)]; X0/X1 = faixa da letra na imagem de 2000 px
   const LET = [{ lo: 0.3, hi: 1, x0: 0, x1: 803, a: 0 }, { lo: 0.1, hi: 0.75, x0: 803, x1: 1304, a: 0 }, { lo: 0.05, hi: 0.5, x0: 1304, x1: 2000, a: 0 }];
   const letras = () => {
@@ -98,6 +98,20 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
       const x = Math.max(0, ox - 682.7 * k + l.x0 * k), w = Math.min(sw, ox - 682.7 * k + l.x1 * k) - x;
       if (w <= 0) continue;
       sx.globalAlpha = l.a; sx.drawImage(LT, x, 0, w, sh, x, 0, w, sh);
+    }
+    // Círculo de brilho: cresce e encolhe com a expansão das fagulhas (raio ~ intensidade); gradiente vermelho no centro que se esvai em preto nas bordas;
+    // só atinge as letras (recortado pelo formato delas) e sua opacidade oscila entre 0 e 25%.
+    if (ge > 0.01) {
+      if (GT.width !== sw || GT.height !== sh) { GT.width = sw; GT.height = sh; }
+      const g = GT.getContext('2d'), R = Math.max(1, 2500 * scl * (0.3 + 0.7 * ge)), gr = g.createRadialGradient(ox, oy, 0, ox, oy, R);
+      gr.addColorStop(0, 'rgb(255,32,20)'); gr.addColorStop(0.45, 'rgb(150,8,8)'); gr.addColorStop(1, 'rgb(0,0,0)');
+      g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, sw, sh); g.fillStyle = gr; g.beginPath(); g.arc(ox, oy, R, 0, 7); g.fill();
+      g.globalCompositeOperation = 'destination-in'; g.drawImage(LT, 0, 0);
+      for (const l of LET) {
+        const x = Math.max(0, ox - 682.7 * k + l.x0 * k), w = Math.min(sw, ox - 682.7 * k + l.x1 * k) - x;
+        if (w <= 0 || l.a < 0.01) continue;
+        sx.globalAlpha = 0.25 * ge * Math.min(1, l.a / l.hi); sx.drawImage(GT, x, 0, w, sh, x, 0, w, sh);
+      }
     }
     sx.globalAlpha = 1;
   };
@@ -135,6 +149,7 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
       for (const q of pts) { q.on = Math.random() < pr; q.fl = Math.random(); q.hot = Math.random(); }
     }
     for (const l of LET) l.a += ((lit ? l.lo + (l.hi - l.lo) * env : 0) - l.a) * 0.6;
+    ge += ((lit ? env : 0) - ge) * 0.5;
     sparkDraw(now);
   };
   const toggle = () => {
