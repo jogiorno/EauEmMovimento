@@ -16,6 +16,9 @@ main p strong{color:var(--fg)}
 .cta{text-align:center;margin-top:40px}
 .rasc{margin:52px 0}.rasc img{display:block;width:100%;height:auto}.rasc figcaption{margin-top:10px;color:var(--mute);font-size:13px;text-align:center}
 .faisca{margin:8px 0 52px}.faisca video{display:block;width:100%;height:auto;background:#000}.faisca figcaption{margin-top:10px;color:var(--mute);font-size:13px;text-align:center}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;width:min(1080px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);margin:8px 0 12px}.duo .txt{min-width:0}
+.spark{position:sticky;top:calc(var(--navh) + 24px)}.spark canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+@media(max-width:720px){.duo{grid-template-columns:1fr;gap:12px;width:100%;left:0;transform:none}.spark{position:static;order:-1}.spark canvas{aspect-ratio:4/3}}
 footer.logos{background:#fff;border-top-color:#e2e4e8}
 @media(max-width:720px){main{padding:28px 16px 56px}h1{font-size:25px}.logo{margin-bottom:56px}}
 </style></head><body>
@@ -33,9 +36,11 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
   <p>A imagem de uma ferramenta abrasiva trabalhando sobre um tipo móvel de metal oferece uma referência possível. O contato entre ferramenta e matéria produz partículas incandescentes, pequenos rastros luminosos que registram a energia despendida no trabalho.</p>
   <p>A escola aparece, assim, não como uma instituição imóvel, mas como um lugar atravessado por forças que a constituem.</p>
   <figure class="faisca"><video src="faiscas.mp4" poster="faiscas.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ferramenta abrasiva cortando metal e lançando fagulhas"></video></figure>
+  <div class="duo"><div class="txt">
   <p>Uma escola de arquitetura e urbanismo também se representa pelo território que ela mobiliza. Um logo nascido dos trajetos reais dá a ver o que o prédio sozinho não mostra, e transforma uma condição que costuma ser tratada como invisível.</p>
   <p>O logo é <strong>dinâmico</strong>: as linhas que você vê no topo desta página são redesenhadas constantemente pelos usuários desse site, a partir dos trajetos que registram. A cada novo trajeto, uma nova linha se soma ao desenho e o logo muda. Clique nele para ver os trajetos entrando um a um, na ordem em que foram enviados.</p>
   <p>Esta é uma <strong>proposta para ser construída em conjunto</strong>. As regras, o prazo, quem pode participar e como será a escolha devem ser definidos de forma democrática, com a participação dos estudantes. Se você quer ajudar a organizar, comece pelo mapa: cada trajeto registrado fortalece o desenho.</p>
+  </div><div class="spark" aria-hidden="true"><canvas id="sp"></canvas></div></div>
   <div class="cta"><a class="btn" href="index.html">Ver o mapa dos trajetos</a></div>
 </main>
 <footer class="logos"><img src="logo.png" alt="40 horas sem dormir"><a href="concurso.html" aria-label="Concurso para um novo logo da EAU"><img src="eauemmovimento-barra.png" alt="EAU em Movimento"></a></footer>
@@ -51,6 +56,61 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
     return `hsl(${(354 + (h % 14)) % 360},100%,${40 + ((h >> 5) % 16)}%)`; };
   const [ux, uy] = merc([UFF.lat, UFF.lng]);
   let pts = [], busy = false;
+  // Coluna de fagulhas: só os traços, em rajadas rápidas como uma serra, sobre os dados ao vivo.
+  const SP = document.getElementById('sp'), sx = SP.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sw = 0, sh = 0, scl = 1, ox = 0, oy = 0, env = 0, burstLeft = 0, gapLeft = 3, sparkTick = 0;
+  const sparkBox = () => {
+    if (!pts.length) return;
+    let x0 = 0, x1 = 0, y0 = 0, y1 = 0;
+    for (const q of pts) { x0 = Math.min(x0, q.dx * S); x1 = Math.max(x1, q.dx * S); y0 = Math.min(y0, q.dy * S); y1 = Math.max(y1, q.dy * S); }
+    // enquadra até o percentil das pontas mais longas, para as raras linhas extremas não encolherem o desenho
+    const xs = pts.map(q => Math.abs(q.dx * S)).sort((a, b) => a - b), ys = pts.map(q => Math.abs(q.dy * S)).sort((a, b) => a - b);
+    const rx = xs[Math.floor(xs.length * 0.9)] || 1, ry = ys[Math.floor(ys.length * 0.9)] || 1;
+    sparkBox.b = { x0: Math.max(x0, -rx), x1: Math.min(x1, rx), y0: Math.max(y0, -ry), y1: Math.min(y1, ry) };
+    sparkFit(true);
+  };
+  const sparkFit = force => {
+    const bb = sparkBox.b; if (!bb) return;
+    const r = SP.getBoundingClientRect(), d = devicePixelRatio || 1, w = Math.round(r.width * d), h = Math.round(r.height * d);
+    if (!force && w === sw && h === sh) return;
+    sw = SP.width = w; sh = SP.height = h;
+    const pad = 0.08 * Math.min(w, h), bw = bb.x1 - bb.x0 || 1, bh = bb.y1 - bb.y0 || 1;
+    scl = Math.min((w - 2 * pad) / bw, (h - 2 * pad) / bh); ox = (w - bw * scl) / 2 - bb.x0 * scl; oy = (h - bh * scl) / 2 - bb.y0 * scl;
+    sparkDraw(performance.now());
+  };
+  new ResizeObserver(() => sparkFit(false)).observe(SP);
+  const sparkDraw = now => {
+    sx.clearRect(0, 0, sw, sh); sx.lineCap = 'butt';
+    const d = devicePixelRatio || 1;
+    for (const q of pts) {
+      const fresh = q.born && now - q.born < 4000, m = /hsl\((\d+),100%,(\d+)%/.exec(q.c) || [0, 358, 48];
+      let len, hot;
+      if (still) { len = 1; hot = 0; }
+      else if (fresh) { len = 0.55 + 0.45 * Math.random(); hot = 0.7 + 0.3 * Math.random(); }
+      else {
+        if (Math.random() > 0.2 + 0.8 * env) continue;
+        const fl = env > 0.15 ? 0.45 + 0.55 * Math.random() : 0.06 + 0.14 * Math.random();
+        len = Math.min(1, 0.08 + env * fl * 1.1); hot = env * Math.random();
+      }
+      const jit = (Math.random() - 0.5) * 0.024 * env, ex = q.dx * S * len, ey = q.dy * S * len;
+      sx.strokeStyle = `hsl(${(+m[1] + 26 * hot) % 360},100%,${Math.min(62, +m[2] + 10 * hot)}%)`;
+      sx.globalAlpha = still ? 0.88 : 0.78 + 0.22 * env;
+      sx.lineWidth = Math.max(1.3 * d, (0.8 + q.w * 0.55) * 1.15 * d * (0.7 + 0.6 * env));
+      sx.beginPath(); sx.moveTo(ox, oy); sx.lineTo(ox + (ex * Math.cos(jit) - ey * Math.sin(jit)) * scl, oy + (ex * Math.sin(jit) + ey * Math.cos(jit)) * scl); sx.stroke();
+    }
+    sx.globalAlpha = 1;
+  };
+  // Rajadas curtas e irregulares (3–7 quadros), com pausas de 3–8 quadros; ~25 quadros por segundo.
+  const sparkLoop = now => {
+    requestAnimationFrame(sparkLoop);
+    if (still || document.hidden || !pts.length || now - sparkTick < 40) return; sparkTick = now;
+    const r = SP.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    if (burstLeft > 0) { burstLeft--; env = Math.max(env, 0.55); env = 0.55 + 0.45 * Math.random(); }
+    else if (gapLeft > 0) { gapLeft--; env = 0; }
+    else { burstLeft = 3 + Math.floor(Math.random() * 5); gapLeft = 3 + Math.floor(Math.random() * 6); }
+    sparkDraw(now);
+  };
+  requestAnimationFrame(sparkLoop);
   const draw = n => {
     cur = n; cx.clearRect(0, 0, CV.width, CV.height); cx.lineCap = 'butt';
     // Se um traço passa pela frente do "u", passa por trás do "a", e vice-versa (alterna entre os traços que sobem para a direita).
@@ -82,14 +142,28 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
   // O canvas tem o tamanho real exibido (x densidade de pixels da tela): assim os traços saem suaves, sem serrilhado de redução.
   const fit = () => { const w = Math.max(200, Math.round(CV.getBoundingClientRect().width * (devicePixelRatio || 1))); if (CV.width === w) return; CV.width = CV.height = w; f = w / 4500; draw(cur); };
   new ResizeObserver(fit).observe(CV); IMG.addEventListener('load', () => draw(cur));
-  DB.list().then(es => {
+  const build = es => {
+    const out = [];
     for (const e of es) {
       const h = e.home;
       if (!Array.isArray(h) || h[0] < BBOX.latMin || h[0] > BBOX.latMax || h[1] < BBOX.lngMin || h[1] > BBOX.lngMax || straightKm(h, [UFF.lat, UFF.lng]) > LIMITS.maxKm) continue;
       const [x, y] = merc(h);
-      pts.push({ c: shade(e.id), w: 0.8 + 1.6 * Math.min(e.commuteMin || 0, 240) / 240, dx: x - ux, dy: y - uy });
+      out.push({ id: e.id, c: shade(e.id), w: 0.8 + 1.6 * Math.min(e.commuteMin || 0, 240) / 240, dx: x - ux, dy: y - uy });
     }
-    let k = 0; for (const q of pts) if (q.dx > 0 && q.dy / q.dx < -0.15) q.g = k++ % 2;
+    let k = 0; for (const q of out) if (q.dx > 0 && q.dy / q.dx < -0.15) q.g = k++ % 2;
+    return out;
+  };
+  // Atualização contínua: a cada 40 s busca os trajetos de novo; os recém-chegados acendem nas fagulhas.
+  const refresh = () => { if (document.hidden || busy) return; DB.list().then(es => {
+    const nv = build(es), known = new Set(pts.map(q => q.id)), now = performance.now();
+    if (nv.length === pts.length && nv.every(q => known.has(q.id))) return;
+    for (const q of nv) if (!known.has(q.id)) q.born = now;
+    pts = nv; sparkBox(); draw(pts.length);
+  }).catch(() => {}); };
+  setInterval(refresh, 40000);
+  DB.list().then(es => {
+    pts = build(es);
+    sparkBox();
     fit(); draw(pts.length);
     const box = CV.parentElement; box.classList.add('click'); box.tabIndex = 0; box.setAttribute('role', 'button');
     box.setAttribute('aria-label', 'Ver os trajetos entrando um a um'); box.title = 'Clique para ver os trajetos entrando um a um';
