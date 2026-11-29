@@ -82,7 +82,9 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
   };
   new ResizeObserver(() => sparkFit(false)).observe(SP);
   // Letras E-a-u dentro da animação: invisíveis até o clique; depois pulsam junto com as rajadas (50% a 100% de opacidade).
-  const BOX = SP.parentElement, LT = document.createElement('canvas'); let lit = false, la = 0;
+  const BOX = SP.parentElement, LT = document.createElement('canvas'); let lit = false;
+  // opacidade de cada letra: [mínima (pausa), máxima (pico da rajada)]; X0/X1 = faixa da letra na imagem de 2000 px
+  const LET = [{ lo: 0.3, hi: 1, x0: 0, x1: 803, a: 0 }, { lo: 0.1, hi: 0.75, x0: 803, x1: 1304, a: 0 }, { lo: 0.05, hi: 0.5, x0: 1304, x1: 2000, a: 0 }];
   const letras = () => {
     if (!IMG.complete || !IMG.naturalWidth || !sw) return;
     const k = scl * 4500 / 2000, c = LT.getContext('2d');
@@ -91,12 +93,18 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
     // só as letras (as 1155 primeiras linhas da imagem de 2000 px), com a origem das linhas em (682,7; 1065)
     c.drawImage(IMG, 0, 0, 2000, 1155, ox - 682.7 * k, oy - 1065 * k, 2000 * k, 1155 * k);
     c.globalCompositeOperation = 'source-in'; c.fillStyle = getComputedStyle(document.body).color; c.fillRect(0, 0, sw, sh);
-    sx.globalAlpha = la; sx.drawImage(LT, 0, 0); sx.globalAlpha = 1;
+    for (const l of LET) {
+      if (l.a < 0.01) continue;
+      const x = Math.max(0, ox - 682.7 * k + l.x0 * k), w = Math.min(sw, ox - 682.7 * k + l.x1 * k) - x;
+      if (w <= 0) continue;
+      sx.globalAlpha = l.a; sx.drawImage(LT, x, 0, w, sh, x, 0, w, sh);
+    }
+    sx.globalAlpha = 1;
   };
   const sparkDraw = now => {
     sx.clearRect(0, 0, sw, sh); sx.lineCap = 'butt';
     const d = devicePixelRatio || 1;
-    if (la > 0.01) letras();
+    if (LET.some(l => l.a > 0.01)) letras();
     for (const q of pts) {
       const fresh = q.born && now - q.born < 4000, m = /hsl\((\d+),100%,(\d+)%/.exec(q.c) || [0, 358, 48];
       if (q.fl === undefined) { q.fl = Math.random(); q.on = true; q.hot = Math.random(); }
@@ -113,11 +121,11 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
     }
     sx.globalAlpha = 1;
   };
-  // Ritmo mais calmo: ~15 quadros por segundo, rajadas de 5–9 quadros em curva suave e pausas de 6–12; cada rajada sorteia quais traços acendem.
+  // Ritmo mais calmo: ~20 quadros por segundo, rajadas de 5–9 quadros em curva suave e pausas de 6–12; cada rajada sorteia quais traços acendem.
   let burstLen = 0, burstAt = 0;
   const sparkLoop = now => {
     requestAnimationFrame(sparkLoop);
-    if (still || document.hidden || !pts.length || now - sparkTick < 66) return; sparkTick = now;
+    if (still || document.hidden || !pts.length || now - sparkTick < 50) return; sparkTick = now;
     const r = SP.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     if (burstLeft > 0) { burstAt++; burstLeft--; env = 0.4 + 0.6 * Math.sin(Math.PI * (burstAt - 0.5) / burstLen); }
     else if (gapLeft > 0) { gapLeft--; env *= 0.55; if (env < 0.03) env = 0; }
@@ -126,12 +134,12 @@ footer.logos{background:#fff;border-top-color:#e2e4e8}
       const pr = 0.4 + 0.6 * Math.random();
       for (const q of pts) { q.on = Math.random() < pr; q.fl = Math.random(); q.hot = Math.random(); }
     }
-    la += ((lit ? 0.5 + 0.5 * env : 0) - la) * 0.6;
+    for (const l of LET) l.a += ((lit ? l.lo + (l.hi - l.lo) * env : 0) - l.a) * 0.6;
     sparkDraw(now);
   };
   const toggle = () => {
     lit = !lit; BOX.setAttribute('aria-pressed', lit);
-    if (still) { la = lit ? 0.75 : 0; sparkDraw(performance.now()); }
+    if (still) { for (const l of LET) l.a = lit ? (l.lo + l.hi) / 2 : 0; sparkDraw(performance.now()); }
   };
   BOX.onclick = toggle; BOX.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } };
   requestAnimationFrame(sparkLoop);
