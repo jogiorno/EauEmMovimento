@@ -38,7 +38,7 @@ main p strong{color:var(--fg)}
 // O logo é o texto (imagem) + as linhas dos trajetos, desenhadas ao vivo com os dados do banco.
 // Calibração (coordenadas da prancheta original de 4500 px): origem = EAU; S = escala em relação à projeção Web Mercator z12; K = espessura por unidade.
 (() => {
-  const { UFF, BBOX, LIMITS, straightKm } = Model, O = [1536, 2396.3], S = 1.1143, K = 7, CV = document.getElementById('lc'), cx = CV.getContext('2d');
+  const { UFF, BBOX, LIMITS, straightKm } = Model, O = [1536, 2396.3], S = 1.1143, K = 7, CV = document.getElementById('lc'), IMG = document.getElementById('lg'), cx = CV.getContext('2d');
   let f = 1, cur = 0;
   const merc = ([lat, lng]) => { const n = 256 * 2 ** 12; return [(lng + 180) / 360 * n, (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n]; };
   const shade = seed => { let h = 0; for (const c of String(seed)) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
@@ -46,11 +46,19 @@ main p strong{color:var(--fg)}
   const [ux, uy] = merc([UFF.lat, UFF.lng]);
   let pts = [], busy = false;
   const draw = n => {
-    cur = n; cx.clearRect(0, 0, CV.width, CV.height); cx.lineCap = 'butt'; cx.globalAlpha = 0.88;
-    for (const q of pts.slice(0, n)) {
-      cx.strokeStyle = q.c; cx.lineWidth = q.w * K * f;
-      cx.beginPath(); cx.moveTo(O[0] * f, O[1] * f); cx.lineTo((O[0] + q.dx * S) * f, (O[1] + q.dy * S) * f); cx.stroke();
-    }
+    cur = n; cx.clearRect(0, 0, CV.width, CV.height); cx.lineCap = 'butt';
+    // Profundidade: os traços que sobem para a direita passam por trás do "a" e do "u"; os demais ficam à frente.
+    const L = pts.slice(0, n), atras = q => q.dx > 0 && q.dy / q.dx < -0.15, trace = list => {
+      cx.globalAlpha = 0.88;
+      for (const q of list) {
+        cx.strokeStyle = q.c; cx.lineWidth = q.w * K * f;
+        cx.beginPath(); cx.moveTo(O[0] * f, O[1] * f); cx.lineTo((O[0] + q.dx * S) * f, (O[1] + q.dy * S) * f); cx.stroke();
+      }
+      cx.globalAlpha = 1;
+    };
+    trace(L.filter(atras));
+    if (IMG.complete && IMG.naturalWidth) { cx.save(); cx.beginPath(); cx.rect(1800 * f, 0, 2700 * f, 2420 * f); cx.clip(); cx.drawImage(IMG, 0, 0, CV.width, CV.height); cx.restore(); }
+    trace(L.filter(q => !atras(q)));
   };
   // Clique no logo: os trajetos entram um a um, na ordem de envio, uma única vez; ao fim volta o logo completo, até o próximo clique.
   const play = () => {
@@ -61,7 +69,7 @@ main p strong{color:var(--fg)}
   };
   // O canvas tem o tamanho real exibido (x densidade de pixels da tela): assim os traços saem suaves, sem serrilhado de redução.
   const fit = () => { const w = Math.max(200, Math.round(CV.getBoundingClientRect().width * (devicePixelRatio || 1))); if (CV.width === w) return; CV.width = CV.height = w; f = w / 4500; draw(cur); };
-  new ResizeObserver(fit).observe(CV);
+  new ResizeObserver(fit).observe(CV); IMG.addEventListener('load', () => draw(cur));
   DB.list().then(es => {
     for (const e of es) {
       const h = e.home;
