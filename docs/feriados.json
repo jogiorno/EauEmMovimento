@@ -19,6 +19,38 @@
    "nota": "A data de folga pode ser transferida. Conferir o calendário da UFF."
   },
   {
+   "id": "fer-2026-11-02",
+   "titulo": "Finados",
+   "tipo": "feriado",
+   "inicio": "2026-11-02",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2026-11-15",
+   "titulo": "Proclamação da República",
+   "tipo": "feriado",
+   "inicio": "2026-11-15",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2026-11-20",
+   "titulo": "Dia da Consciência Negra",
+   "tipo": "feriado",
+   "inicio": "2026-11-20",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2026-11-22",
+   "titulo": "Aniversário de Niterói",
+   "tipo": "feriado",
+   "inicio": "2026-11-22",
+   "fim": null,
+   "esfera": "Municipal (Niterói)"
+  },
+  {
    "id": "fer-2026-12-25",
    "titulo": "Natal",
    "tipo": "feriado",
