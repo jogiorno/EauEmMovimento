@@ -177,7 +177,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
 
   let EV = [], aberto = null;
   const hojeD = meia(new Date());
-  const MIN = new Date(2026, 10, 1), MAX = new Date(2027, 6, 1);   // navegação: nov/2026 a jul/2027
+  const MIN = new Date(2026, 9, 1), MAX = new Date(2027, 6, 1);   // navegação: out/2026 a jul/2027
   const noIntervalo = d => new Date(Math.min(Math.max(new Date(d.getFullYear(), d.getMonth(), 1), MIN), MAX));
   let cur = noIntervalo(hojeD);
   const MOB = () => matchMedia('(max-width:900px)').matches;
@@ -189,7 +189,7 @@ dialog ul{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}
   const porDia = lista => { const m = {}; lista.forEach(e => dias(e).forEach(k => (m[k] = m[k] || []).push(e))); return m; };
   const horaDe = e => e.inicio.length > 10 ? D(e.inicio).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
   const badges = e => '<div class="bd"><span class="b" style="border-color:' + COR[e.tipo] + ';color:' + COR[e.tipo] + '">' + esc(NOMES[e.tipo]) + '</span>' +
-    (SEMST.includes(e.tipo) ? '<span class="b">' + esc(e.esfera) + '</span>' : '<span class="b">' + esc(ACESSO[e.acesso] || '') + '</span><span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span>') + '</div>';
+    (SEMST.includes(e.tipo) ? '<span class="b">' + esc(e.esfera) + '</span>' : (ACESSO[e.acesso] ? '<span class="b">' + esc(ACESSO[e.acesso]) + '</span>' : '') + '<span class="b s-' + esc(e.status) + '">' + esc(STATUS[e.status] || '') + '</span>') + '</div>';
   const memoria = e => { const mem = e.links_memoria || [];
     return e.status !== 'realizado' ? '' : mem.length ? '<ul>' + mem.map(m => '<li><a class="l" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.rotulo) + '</a></li>').join('') + '</ul>' : '<div class="aviso">Ata oficial e relatoria estudantil serão anexadas aqui em até 72 horas.</div>'; };
   const detalhe = e => badges(e) + (e.disciplina || e.periodo ? '<div class="dt"><strong>' + (e.disciplina ? 'Disciplina: ' + esc(e.disciplina) : '') + '</strong>' + (e.disciplina && e.periodo ? ' · ' : '') + (e.periodo ? esc(e.periodo) : '') + '</div>' : '') +

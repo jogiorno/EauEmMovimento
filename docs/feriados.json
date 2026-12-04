@@ -2,6 +2,23 @@
  "_leia_me": "Feriados exibidos só como referência no calendário (não entram no reforma.ics e não são deliberados em assembleia). Fontes: calendário nacional; Lei Estadual 5.198/2008 (São Jorge); Niterói: aniversário da cidade em 22/11. Conferir a lista a cada ano.",
  "feriados": [
   {
+   "id": "fer-2026-10-12",
+   "titulo": "Nossa Senhora Aparecida",
+   "tipo": "feriado",
+   "inicio": "2026-10-12",
+   "fim": null,
+   "esfera": "Nacional"
+  },
+  {
+   "id": "fer-2026-10-28",
+   "titulo": "Dia do Servidor Público",
+   "tipo": "feriado",
+   "inicio": "2026-10-28",
+   "fim": null,
+   "esfera": "Nacional · ponto facultativo",
+   "nota": "A data de folga pode ser transferida. Conferir o calendário da UFF."
+  },
+  {
    "id": "fer-2026-12-25",
    "titulo": "Natal",
    "tipo": "feriado",

@@ -3,6 +3,70 @@
   "prazo_reforma": "2027-07-31",
   "eventos": [
     {
+      "id": "nde-2026-10-29",
+      "uid": "nde-2026-10-29@eauemmovimento",
+      "sequence": 0,
+      "titulo": "Reunião expandida do NDE",
+      "tipo": "oficial",
+      "inicio": "2026-10-29",
+      "fim": null,
+      "local": "",
+      "acesso": "aberto",
+      "status": "realizado",
+      "pauta": [
+        "Discussão da reforma curricular"
+      ],
+      "links_memoria": []
+    },
+    {
+      "id": "nde-2026-11-04",
+      "uid": "nde-2026-11-04@eauemmovimento",
+      "sequence": 0,
+      "titulo": "Reunião expandida do NDE",
+      "tipo": "oficial",
+      "inicio": "2026-11-04",
+      "fim": null,
+      "local": "",
+      "acesso": "aberto",
+      "status": "realizado",
+      "pauta": [
+        "Discussão da reforma curricular"
+      ],
+      "links_memoria": []
+    },
+    {
+      "id": "nde-2026-11-11",
+      "uid": "nde-2026-11-11@eauemmovimento",
+      "sequence": 0,
+      "titulo": "Reunião expandida do NDE",
+      "tipo": "oficial",
+      "inicio": "2026-11-11",
+      "fim": null,
+      "local": "",
+      "acesso": "aberto",
+      "status": "realizado",
+      "pauta": [
+        "Discussão da reforma curricular"
+      ],
+      "links_memoria": []
+    },
+    {
+      "id": "nde-2026-11-18",
+      "uid": "nde-2026-11-18@eauemmovimento",
+      "sequence": 0,
+      "titulo": "Reunião expandida do NDE",
+      "tipo": "oficial",
+      "inicio": "2026-11-18",
+      "fim": null,
+      "local": "",
+      "acesso": "aberto",
+      "status": "realizado",
+      "pauta": [
+        "Discussão da reforma curricular"
+      ],
+      "links_memoria": []
+    },
+    {
       "id": "assembleia-2026-11-19",
       "uid": "assembleia-2026-11-19@eauemmovimento",
       "sequence": 0,
@@ -14,6 +78,36 @@
       "acesso": "aberto",
       "status": "realizado",
       "pauta": ["Manifesto sobre a Reforma Curricular"],
+      "links_memoria": []
+    },
+    {
+      "id": "nde-2026-11-26",
+      "uid": "nde-2026-11-26@eauemmovimento",
+      "sequence": 0,
+      "titulo": "Reunião expandida do NDE",
+      "tipo": "oficial",
+      "inicio": "2026-11-26",
+      "fim": null,
+      "local": "",
+      "acesso": "aberto",
+      "status": "realizado",
+      "pauta": [
+        "Discussão da reforma curricular"
+      ],
+      "links_memoria": []
+    },
+    {
+      "id": "nde-2026-12-02",
+      "uid": "nde-2026-12-02@eauemmovimento",
+      "sequence": 0,
+      "titulo": "Reunião do NDE",
+      "tipo": "oficial",
+      "inicio": "2026-12-02",
+      "fim": null,
+      "local": "",
+      "acesso": "restrito",
+      "status": "realizado",
+      "pauta": [],
       "links_memoria": []
     }
   ]
