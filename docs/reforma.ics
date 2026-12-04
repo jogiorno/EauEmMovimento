@@ -6,14 +6,79 @@ METHOD:PUBLISH
 X-WR-CALNAME:Reforma Curricular EAU
 X-WR-TIMEZONE:America/Sao_Paulo
 BEGIN:VEVENT
+UID:nde-2026-10-29@eauemmovimento
+SEQUENCE:0
+DTSTAMP:20261204T011546Z
+SUMMARY:Reunião expandida do NDE
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261030
+DESCRIPTION:- Discussão da reforma curricular\n\nDatas deliberadas em asse
+ mbleia. Calendário: EAU em Movimento.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:nde-2026-11-04@eauemmovimento
+SEQUENCE:0
+DTSTAMP:20261204T011546Z
+SUMMARY:Reunião expandida do NDE
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261105
+DESCRIPTION:- Discussão da reforma curricular\n\nDatas deliberadas em asse
+ mbleia. Calendário: EAU em Movimento.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:nde-2026-11-11@eauemmovimento
+SEQUENCE:0
+DTSTAMP:20261204T011546Z
+SUMMARY:Reunião expandida do NDE
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+DESCRIPTION:- Discussão da reforma curricular\n\nDatas deliberadas em asse
+ mbleia. Calendário: EAU em Movimento.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:nde-2026-11-18@eauemmovimento
+SEQUENCE:0
+DTSTAMP:20261204T011546Z
+SUMMARY:Reunião expandida do NDE
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+DESCRIPTION:- Discussão da reforma curricular\n\nDatas deliberadas em asse
+ mbleia. Calendário: EAU em Movimento.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:assembleia-2026-11-19@eauemmovimento
 SEQUENCE:0
-DTSTAMP:20261128T220420Z
+DTSTAMP:20261204T011546Z
 SUMMARY:Assembleia Estudantil sobre a Reforma Curricular
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 DESCRIPTION:- Manifesto sobre a Reforma Curricular\n\nDatas deliberadas em 
  assembleia. Calendário: EAU em Movimento.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:nde-2026-11-26@eauemmovimento
+SEQUENCE:0
+DTSTAMP:20261204T011546Z
+SUMMARY:Reunião expandida do NDE
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261127
+DESCRIPTION:- Discussão da reforma curricular\n\nDatas deliberadas em asse
+ mbleia. Calendário: EAU em Movimento.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:nde-2026-12-02@eauemmovimento
+SEQUENCE:0
+DTSTAMP:20261204T011546Z
+SUMMARY:Reunião do NDE
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+DESCRIPTION:Datas deliberadas em assembleia. Calendário: EAU em Movimento.
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR
